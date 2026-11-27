@@ -12,10 +12,9 @@ type Account struct {
 	Parameters hefloat.Parameters
 	PublicKey  *rlwe.PublicKey
 	RelinKey   *rlwe.RelinearizationKey
-	GaloisKeys []*rlwe.GaloisKey
 }
 
-func LoadAccount(profile string, paramsData, publicData, relinData []byte, galoisData [][]byte) (*Account, error) {
+func LoadAccount(profile string, paramsData, publicData, relinData []byte) (*Account, error) {
 	want, err := Parameters(profile)
 	if err != nil {
 		return nil, err
@@ -41,17 +40,7 @@ func LoadAccount(profile string, paramsData, publicData, relinData []byte, galoi
 	if !validGadgetKey(rlk.GadgetCiphertext, got.N()) || rlk.LevelQ() != got.MaxLevel() || rlk.LevelP() != got.MaxLevelP() {
 		return nil, fmt.Errorf("relinearization key does not match CKKS profile %q", profile)
 	}
-	galoisKeys := make([]*rlwe.GaloisKey, len(galoisData))
-	for i, data := range galoisData {
-		galoisKeys[i] = new(rlwe.GaloisKey)
-		if err := galoisKeys[i].UnmarshalBinary(data); err != nil {
-			return nil, fmt.Errorf("invalid inner-sum key: %w", err)
-		}
-		if !validGadgetKey(galoisKeys[i].GadgetCiphertext, got.N()) || galoisKeys[i].NthRoot != got.RingQ().NthRoot() || galoisKeys[i].LevelQ() != got.MaxLevel() || galoisKeys[i].LevelP() != got.MaxLevelP() {
-			return nil, fmt.Errorf("inner-sum key does not match CKKS profile %q", profile)
-		}
-	}
-	return &Account{Parameters: got, PublicKey: pk, RelinKey: rlk, GaloisKeys: galoisKeys}, nil
+	return &Account{Parameters: got, PublicKey: pk, RelinKey: rlk}, nil
 }
 
 func validGadgetKey(key rlwe.GadgetCiphertext, n int) bool {

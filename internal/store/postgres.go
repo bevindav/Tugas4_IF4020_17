@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	_ "embed"
 	"fmt"
+	"strings"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/stdlib"
@@ -12,6 +13,9 @@ import (
 
 //go:embed schema.sql
 var schema string
+
+//go:embed seed.sql
+var seed string
 
 func Open(ctx context.Context, databaseURL string) (*sql.DB, error) {
 	config, err := pgx.ParseConfig(databaseURL)
@@ -23,9 +27,26 @@ func Open(ctx context.Context, databaseURL string) (*sql.DB, error) {
 		db.Close()
 		return nil, fmt.Errorf("connect to PostgreSQL: %w", err)
 	}
-	if _, err := db.ExecContext(ctx, schema); err != nil {
+	tx, err := db.BeginTx(ctx, nil)
+	if err != nil {
 		db.Close()
-		return nil, fmt.Errorf("apply database schema: %w", err)
+		return nil, fmt.Errorf("begin database schema setup: %w", err)
+	}
+	for _, source := range []string{schema, seed} {
+		for _, statement := range strings.Split(source, ";") {
+			if strings.TrimSpace(statement) == "" {
+				continue
+			}
+			if _, err := tx.ExecContext(ctx, statement); err != nil {
+				tx.Rollback()
+				db.Close()
+				return nil, fmt.Errorf("apply database setup: %w", err)
+			}
+		}
+	}
+	if err := tx.Commit(); err != nil {
+		db.Close()
+		return nil, fmt.Errorf("commit database schema setup: %w", err)
 	}
 	return db, nil
 }

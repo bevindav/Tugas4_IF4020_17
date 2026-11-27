@@ -25,7 +25,7 @@ CREATE TABLE IF NOT EXISTS discounts (
 CREATE TABLE IF NOT EXISTS transactions (
     transaction_id TEXT PRIMARY KEY,
     user_id TEXT NOT NULL REFERENCES accounts(user_id),
-    product_id TEXT NOT NULL REFERENCES products(product_id),
+    product_id TEXT REFERENCES products(product_id),
     discount_id TEXT REFERENCES discounts(discount_id),
     metadata_ciphertext BYTEA NOT NULL,
     total_ciphertext BYTEA NOT NULL,
