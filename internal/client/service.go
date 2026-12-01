@@ -24,6 +24,8 @@ import (
 	"tugas4-if4020-17/internal/api"
 )
 
+const contentType = "Content-Type"
+
 type Config struct{ Address, ServerURL, KeysDir string }
 
 func LoadConfig() Config {
@@ -110,7 +112,7 @@ func wrap(f func(*http.Request) (any, error)) http.HandlerFunc {
 }
 
 func writeJSON(w http.ResponseWriter, status int, v any) {
-	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set(contentType, "application/json")
 	w.Header().Set("Cache-Control", "no-store")
 	w.WriteHeader(status)
 	json.NewEncoder(w).Encode(v)
@@ -134,7 +136,7 @@ func (s *Service) call(ctx context.Context, method, path string, in, out any) er
 	if err != nil {
 		return err
 	}
-	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set(contentType, "application/json")
 	res, err := s.http.Do(req)
 	if err != nil {
 		return &Err{502, "server_unreachable", err.Error(), "server"}
@@ -422,7 +424,7 @@ func (s *Service) export(w http.ResponseWriter, r *http.Request) {
 		writeError(w, err)
 		return
 	}
-	w.Header().Set("Content-Type", "application/zip")
+	w.Header().Set(contentType, "application/zip")
 	w.Header().Set("Content-Disposition", fmt.Sprintf("attachment; filename=%q", a.Meta.UserID+"-keys.zip"))
 	w.Write(data)
 }
