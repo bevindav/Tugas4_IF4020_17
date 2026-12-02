@@ -1,7 +1,10 @@
 package crypto
 
 import (
+	"bufio"
+	"bytes"
 	"fmt"
+	"io"
 	"math"
 
 	"github.com/tuneinsight/lattigo/v5/core/rlwe"
@@ -27,14 +30,14 @@ func LoadAccount(profile string, paramsData, publicData, relinData []byte) (*Acc
 		return nil, fmt.Errorf("CKKS parameters do not match profile %q", profile)
 	}
 	pk := new(rlwe.PublicKey)
-	if err := pk.UnmarshalBinary(publicData); err != nil {
+	if err := readBinary(pk, publicData); err != nil {
 		return nil, fmt.Errorf("invalid public key: %w", err)
 	}
 	if len(pk.Value) != 2 || pk.Value[0].Q.N() != got.N() || pk.Value[1].Q.N() != got.N() || pk.Value.LevelQ() != got.MaxLevel() || pk.Value.LevelP() != got.MaxLevelP() {
 		return nil, fmt.Errorf("public key does not match CKKS profile %q", profile)
 	}
 	rlk := new(rlwe.RelinearizationKey)
-	if err := rlk.UnmarshalBinary(relinData); err != nil {
+	if err := readBinary(rlk, relinData); err != nil {
 		return nil, fmt.Errorf("invalid relinearization key: %w", err)
 	}
 	if !validGadgetKey(rlk.GadgetCiphertext, got.N()) || rlk.LevelQ() != got.MaxLevel() || rlk.LevelP() != got.MaxLevelP() {
@@ -49,7 +52,7 @@ func validGadgetKey(key rlwe.GadgetCiphertext, n int) bool {
 
 func ValidateCiphertext(params hefloat.Parameters, data []byte) (*rlwe.Ciphertext, error) {
 	ct := new(rlwe.Ciphertext)
-	if err := ct.UnmarshalBinary(data); err != nil {
+	if err := readBinary(ct, data); err != nil {
 		return nil, fmt.Errorf("invalid ciphertext: %w", err)
 	}
 	if ct.MetaData == nil || len(ct.Value) != 2 || ct.Value[0].N() != params.N() || ct.Value[1].N() != params.N() {
@@ -265,4 +268,17 @@ func matchScale(eval *hefloat.Evaluator, ct *rlwe.Ciphertext, scale rlwe.Scale) 
 		return nil
 	}
 	return eval.SetScale(ct, scale)
+}
+
+func readBinary(obj io.ReaderFrom, data []byte) (err error) {
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("malformed binary object: %v", r)
+		}
+	}()
+	n, err := obj.ReadFrom(bufio.NewReaderSize(bytes.NewReader(data), len(data)))
+	if err == nil && n != int64(len(data)) {
+		err = fmt.Errorf("unexpected %d trailing bytes", int64(len(data))-n)
+	}
+	return err
 }
