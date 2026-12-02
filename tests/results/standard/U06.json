@@ -7,21 +7,21 @@
   "result": "PASS",
   "steps": [
     {
-      "action": "Activate u06-tpfdtd",
+      "action": "Activate u06-tpfee5",
       "method": "POST",
       "path": "/api/v1/users",
       "request": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABOmaOk7xAAAA== (3495740 chars)",
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AADjOk1hjR8AAA== (3495740 chars)",
         "parameters": "eyJMb2dOIjoxNSwiTG9nTnRoUm9vdCI6...bHRTY2FsZSI6NDV9 (380 chars)",
         "profile": "standard",
-        "public_key": "AgAAAAAAAAAFAAAAAAAAAACAAAAAAAAA...YhA2dl7W4HTGEg== (4194488 chars)",
-        "relinearization_key": "AAAAAAAAAAAFAAAAAAAAAAEAAAAAAAAA...lQaM+/DMI7UDAQ== (20972504 chars)",
-        "user_id": "u06-tpfdtd"
+        "public_key": "AgAAAAAAAAAFAAAAAAAAAACAAAAAAAAA...xBwHYefpzyuGCg== (4194488 chars)",
+        "relinearization_key": "AAAAAAAAAAAFAAAAAAAAAAEAAAAAAAAA...GReghjll/E0iEQ== (20972504 chars)",
+        "user_id": "u06-tpfee5"
       },
       "status": 201,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABOmaOk7xAAAA== (3495740 chars)",
-        "user_id": "u06-tpfdtd"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AADjOk1hjR8AAA== (3495740 chars)",
+        "user_id": "u06-tpfee5"
       },
       "checks": [
         {
@@ -35,14 +35,14 @@
     {
       "action": "Topup 10000",
       "method": "POST",
-      "path": "/api/v1/users/u06-tpfdtd/topups",
+      "path": "/api/v1/users/u06-tpfee5/topups",
       "request": {
-        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABS3wdi7QsAAA== (3495740 chars)"
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAC6ni/GURoAAA== (3495740 chars)"
       },
       "status": 200,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AACgeKsG3RwAAA== (3495740 chars)",
-        "user_id": "u06-tpfdtd"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AACc2a0n3xkAAA== (3495740 chars)",
+        "user_id": "u06-tpfee5"
       },
       "checks": [
         {
@@ -56,17 +56,17 @@
     {
       "action": "Transact keyboard-mech q=1 diskon=\"\"",
       "method": "POST",
-      "path": "/api/v1/users/u06-tpfdtd/transactions",
+      "path": "/api/v1/users/u06-tpfee5/transactions",
       "request": {
-        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAA97YpdzhwAAA== (3495740 chars)",
+        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AADCMflXIAcAAA== (3495740 chars)",
         "product_id": "keyboard-mech",
-        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAyeuC6Bh8AAA== (3495740 chars)"
+        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAD4y1/mDhAAAA== (3495740 chars)"
       },
       "status": 201,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AACDXgovJAsAAA== (2097596 chars)",
-        "total_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAChvBz93BQAAA== (2097596 chars)",
-        "transaction_id": "dab15707-987c-4894-a687-e219788cdbce"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABSmF54MRQAAA== (2097596 chars)",
+        "total_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAB82C5MyR0AAA== (2097596 chars)",
+        "transaction_id": "0e1a07f1-f577-4977-896e-446730c44953"
       },
       "checks": [
         {
@@ -78,43 +78,43 @@
         {
           "label": "tagihan",
           "expected": "325000",
-          "raw_decrypted": "325000.0121233361",
-          "abs_error": "1.212334e-02",
-          "rel_error": "3.730257e-08",
+          "raw_decrypted": "325000.0000003532",
+          "abs_error": "3.532041e-07",
+          "rel_error": "1.086782e-12",
           "ok": true
         },
         {
           "label": "saldo setelah transaksi",
           "expected": "-315000",
-          "raw_decrypted": "-315000.01212333597",
-          "abs_error": "1.212334e-02",
-          "rel_error": "3.848678e-08",
+          "raw_decrypted": "-315000.0000003532",
+          "abs_error": "3.532041e-07",
+          "rel_error": "1.121283e-12",
           "ok": true
         },
         {
           "label": "klien mendeteksi saldo negatif",
           "expected": "saldo < 0",
-          "actual": "-315000.01212333597",
+          "actual": "-315000.0000003532",
           "ok": true
         }
       ]
     },
     {
-      "action": "CheckBalance u06-tpfdtd",
+      "action": "CheckBalance u06-tpfee5",
       "method": "GET",
-      "path": "/api/v1/users/u06-tpfdtd/balance",
+      "path": "/api/v1/users/u06-tpfee5/balance",
       "status": 200,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AACDXgovJAsAAA== (2097596 chars)",
-        "user_id": "u06-tpfdtd"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABSmF54MRQAAA== (2097596 chars)",
+        "user_id": "u06-tpfee5"
       },
       "checks": [
         {
           "label": "saldo CheckBalance",
           "expected": "-315000",
-          "raw_decrypted": "-315000.01212333597",
-          "abs_error": "1.212334e-02",
-          "rel_error": "3.848678e-08",
+          "raw_decrypted": "-315000.0000003532",
+          "abs_error": "3.532041e-07",
+          "rel_error": "1.121283e-12",
           "ok": true
         }
       ]

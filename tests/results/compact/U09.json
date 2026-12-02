@@ -7,21 +7,21 @@
   "result": "PASS",
   "steps": [
     {
-      "action": "Activate u09-tpfdsr",
+      "action": "Activate u09-tpfed9",
       "method": "POST",
       "path": "/api/v1/users",
       "request": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...CgAAs5P6rb4TAAA= (1748112 chars)",
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...EwAAzCusDSIAAAA= (1748112 chars)",
         "parameters": "eyJMb2dOIjoxNCwiTG9nTnRoUm9vdCI6...bHRTY2FsZSI6NDV9 (380 chars)",
         "profile": "compact",
-        "public_key": "AgAAAAAAAAAFAAAAAAAAAABAAAAAAAAA...jBagwMcxQqlXAw== (2097336 chars)",
-        "relinearization_key": "AAAAAAAAAAAFAAAAAAAAAAEAAAAAAAAA...6xqnxGMedFsdDw== (10486744 chars)",
-        "user_id": "u09-tpfdsr"
+        "public_key": "AgAAAAAAAAAFAAAAAAAAAABAAAAAAAAA...5AcnUTzCVqruBg== (2097336 chars)",
+        "relinearization_key": "AAAAAAAAAAAFAAAAAAAAAAEAAAAAAAAA...RxiSWhMeo4JuCg== (10486744 chars)",
+        "user_id": "u09-tpfed9"
       },
       "status": 201,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...CgAAs5P6rb4TAAA= (1748112 chars)",
-        "user_id": "u09-tpfdsr"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...EwAAzCusDSIAAAA= (1748112 chars)",
+        "user_id": "u09-tpfed9"
       },
       "note": "pk dari pasangan A, rlk dari pasangan B",
       "checks": [
@@ -36,14 +36,14 @@
     {
       "action": "Topup 100000",
       "method": "POST",
-      "path": "/api/v1/users/u09-tpfdsr/topups",
+      "path": "/api/v1/users/u09-tpfed9/topups",
       "request": {
-        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...CQAANpewolcbAAA= (1748112 chars)"
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...HAAAm3c23K0EAAA= (1748112 chars)"
       },
       "status": 200,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...FAAA6Kq5UBYPAAA= (1748112 chars)",
-        "user_id": "u09-tpfdsr"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...EAAAZ6Pi6c8EAAA= (1748112 chars)",
+        "user_id": "u09-tpfed9"
       },
       "checks": [
         {
@@ -55,9 +55,9 @@
         {
           "label": "saldo setelah topup (tanpa relinearisasi)",
           "expected": "100000",
-          "raw_decrypted": "100000",
-          "abs_error": "0.000000e+00",
-          "rel_error": "0.000000e+00",
+          "raw_decrypted": "100000.00000000032",
+          "abs_error": "3.201421e-10",
+          "rel_error": "3.201421e-15",
           "ok": true
         }
       ]
@@ -65,18 +65,18 @@
     {
       "action": "Transact demo-12500 q=2 diskon=\"DEMO10-500\"",
       "method": "POST",
-      "path": "/api/v1/users/u09-tpfdsr/transactions",
+      "path": "/api/v1/users/u09-tpfed9/transactions",
       "request": {
         "discount_id": "DEMO10-500",
-        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...CAAAGjegGy4GAAA= (1748112 chars)",
+        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...HgAAa97CoCQIAAA= (1748112 chars)",
         "product_id": "demo-12500",
-        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...HQAAx4l8I6cMAAA= (1748112 chars)"
+        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...CAAAmwzFk/wcAAA= (1748112 chars)"
       },
       "status": 201,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAB5awq01RMAAA== (1049020 chars)",
-        "total_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAZsqaADwEAAA== (1049020 chars)",
-        "transaction_id": "881bfeb0-a2af-49e1-9fc4-590c7551755b"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AADwtPERxRgAAA== (1049020 chars)",
+        "total_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABTPyfctAwAAA== (1049020 chars)",
+        "transaction_id": "a5cba392-5983-4aca-a19e-05bd3d0b17de"
       },
       "note": "Server tidak mengembalikan error; relinearisasi memakai rlk yang salah",
       "checks": [
@@ -89,17 +89,17 @@
         {
           "label": "tagihan didekripsi kunci A",
           "expected": "bukan 22000 (galat > toleransi)",
-          "raw_decrypted": "8.563691840300886e+30",
-          "abs_error": "8.563692e+30",
-          "rel_error": "3.892587e+26",
+          "raw_decrypted": "-4.89679920540484e+29",
+          "abs_error": "4.896799e+29",
+          "rel_error": "2.225818e+25",
           "ok": true
         },
         {
           "label": "saldo didekripsi kunci A",
           "expected": "bukan 78000 (galat > toleransi)",
-          "raw_decrypted": "-8.563691840300886e+30",
-          "abs_error": "8.563692e+30",
-          "rel_error": "1.097909e+26",
+          "raw_decrypted": "4.89679920540484e+29",
+          "abs_error": "4.896799e+29",
+          "rel_error": "6.277948e+24",
           "ok": true
         }
       ]

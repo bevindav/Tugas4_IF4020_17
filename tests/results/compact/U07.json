@@ -12,9 +12,9 @@
         {
           "label": "nilai",
           "expected": "1.5",
-          "raw_decrypted": "1.4999999999929068",
-          "abs_error": "7.093215e-12",
-          "rel_error": "4.728810e-12",
+          "raw_decrypted": "1.5000000000075608",
+          "abs_error": "7.560841e-12",
+          "rel_error": "5.040561e-12",
           "ok": true
         }
       ]
@@ -28,9 +28,9 @@
         {
           "label": "nilai",
           "expected": "3",
-          "raw_decrypted": "3.000000000036474",
-          "abs_error": "3.647393e-11",
-          "rel_error": "1.215798e-11",
+          "raw_decrypted": "2.999999999951787",
+          "abs_error": "4.821299e-11",
+          "rel_error": "1.607100e-11",
           "ok": true
         }
       ]
@@ -44,9 +44,9 @@
         {
           "label": "nilai",
           "expected": "6",
-          "raw_decrypted": "6.00000000002903",
-          "abs_error": "2.903011e-11",
-          "rel_error": "4.838352e-12",
+          "raw_decrypted": "5.99999999961341",
+          "abs_error": "3.865903e-10",
+          "rel_error": "6.443172e-11",
           "ok": true
         }
       ]
@@ -60,9 +60,9 @@
         {
           "label": "nilai",
           "expected": "12",
-          "raw_decrypted": "12.000000000253209",
-          "abs_error": "2.532090e-10",
-          "rel_error": "2.110075e-11",
+          "raw_decrypted": "11.999999999734937",
+          "abs_error": "2.650626e-10",
+          "rel_error": "2.208855e-11",
           "ok": true
         }
       ]
@@ -76,9 +76,9 @@
         {
           "label": "nilai",
           "expected": "24",
-          "raw_decrypted": "24.00000000054041",
-          "abs_error": "5.404104e-10",
-          "rel_error": "2.251710e-11",
+          "raw_decrypted": "23.99999999829953",
+          "abs_error": "1.700471e-09",
+          "rel_error": "7.085295e-11",
           "ok": true
         }
       ]
@@ -90,7 +90,7 @@
         {
           "label": "nilai tanpa rescale (scale melebihi modulus tersisa)",
           "expected": "bukan 48 (galat > toleransi)",
-          "raw_decrypted": "1.0471636216062181e-10",
+          "raw_decrypted": "-2.0600996572830683e-12",
           "abs_error": "4.800000e+01",
           "rel_error": "1.000000e+00",
           "ok": true
@@ -104,21 +104,21 @@
       ]
     },
     {
-      "action": "Activate u07-tpfdsr",
+      "action": "Activate u07-tpfed9",
       "method": "POST",
       "path": "/api/v1/users",
       "request": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AQAAjkJhrQMJAAA= (1748112 chars)",
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...CwAAXq7HKdYMAAA= (1748112 chars)",
         "parameters": "eyJMb2dOIjoxNCwiTG9nTnRoUm9vdCI6...bHRTY2FsZSI6NDV9 (380 chars)",
         "profile": "compact",
-        "public_key": "AgAAAAAAAAAFAAAAAAAAAABAAAAAAAAA...Ogya4WVcQ1XjGg== (2097336 chars)",
-        "relinearization_key": "AAAAAAAAAAAFAAAAAAAAAAEAAAAAAAAA...sQwnU7FEjgguCQ== (10486744 chars)",
-        "user_id": "u07-tpfdsr"
+        "public_key": "AgAAAAAAAAAFAAAAAAAAAABAAAAAAAAA...UgOdZmKMM9uYDA== (2097336 chars)",
+        "relinearization_key": "AAAAAAAAAAAFAAAAAAAAAAEAAAAAAAAA...mQOfLgqTVdV3Cg== (10486744 chars)",
+        "user_id": "u07-tpfed9"
       },
       "status": 201,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AQAAjkJhrQMJAAA= (1748112 chars)",
-        "user_id": "u07-tpfdsr"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...CwAAXq7HKdYMAAA= (1748112 chars)",
+        "user_id": "u07-tpfed9"
       },
       "checks": [
         {
@@ -130,23 +130,23 @@
       ]
     },
     {
-      "action": "CheckBalance u07-tpfdsr",
+      "action": "CheckBalance u07-tpfed9",
       "method": "GET",
-      "path": "/api/v1/users/u07-tpfdsr/balance",
+      "path": "/api/v1/users/u07-tpfed9/balance",
       "status": 200,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AQAAjkJhrQMJAAA= (1748112 chars)",
-        "user_id": "u07-tpfdsr"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...CwAAXq7HKdYMAAA= (1748112 chars)",
+        "user_id": "u07-tpfed9"
       }
     },
     {
       "action": "Transact dengan Enc(q) level 1 (kurang dari 2 level untuk 2 perkalian)",
       "method": "POST",
-      "path": "/api/v1/users/u07-tpfdsr/transactions",
+      "path": "/api/v1/users/u07-tpfed9/transactions",
       "request": {
-        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...EAAA3o4CcbkMAAA= (1748112 chars)",
+        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...HQAAsjevF4QNAAA= (1748112 chars)",
         "product_id": "demo-12500",
-        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...GgAA8uY583AQAAA= (699472 chars)"
+        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...DgAA2vtgIkcXAAA= (699472 chars)"
       },
       "status": 400,
       "response": {

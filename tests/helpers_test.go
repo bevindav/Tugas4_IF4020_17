@@ -478,7 +478,7 @@ func writeReports() error {
 		return err
 	}
 	var md strings.Builder
-	fmt.Fprintf(&md, "# Hasil pengujian U01-U10 (profil %s)\n\n", profile)
+	fmt.Fprintf(&md, "# Hasil pengujian (profil %s)\n\n", profile)
 	fmt.Fprintf(&md, "- Waktu: %s\n- Runtime: %s %s/%s, %d CPU\n- Library: %s\n- Toleransi: %s\n\n",
 		time.Now().Format(time.RFC3339), runtime.Version(), runtime.GOOS, runtime.GOARCH, runtime.NumCPU(), client.Library, reports[0].Tolerance)
 	md.WriteString("| ID | Skenario | Ekspektasi | Hasil | Detail |\n|---|---|---|---|---|\n")

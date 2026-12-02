@@ -1,12 +1,13 @@
-# Hasil pengujian U01-U10 (profil compact)
+# Hasil pengujian (profil compact)
 
-- Waktu: 2026-12-02T23:00:46+07:00
+- Waktu: 2026-12-02T23:13:13+07:00
 - Runtime: go1.27.4 darwin/amd64, 8 CPU
 - Library: Lattigo v5.0.7
 - Toleransi: uang: abs(hasil - acuan) <= 0.05; ID/kuantitas: abs(hasil - round(hasil)) <= 0.1
 
 | ID | Skenario | Ekspektasi | Hasil | Detail |
 |---|---|---|---|---|
+| AKURASI | 5 rangkaian berurutan x 4 operasi (1 topup, 1 transaksi tanpa diskon, 2 transaksi dengan diskon) = 20 perubahan saldo pada satu akun | Setiap perubahan saldo dan tagihan berada dalam toleransi terhadap acuan big.Rat | PASS | [AKURASI.json](AKURASI.json) |
 | U01 | Aktivasi dengan Enc(0), lalu CheckBalance | Dekripsi saldo mendekati 0 dalam toleransi | PASS | [U01.json](U01.json) |
 | U02 | Restart klien dan server, impor kunci dan parameter lama | Saldo dan riwayat tetap terdekripsi tanpa keygen baru | PASS | [U02.json](U02.json) |
 | U03 | Dua akun dengan kunci berbeda | Transaksi terpisah; kunci akun 2 tidak memulihkan nilai akun 1 | PASS | [U03.json](U03.json) |

@@ -7,21 +7,21 @@
   "result": "PASS",
   "steps": [
     {
-      "action": "Activate u04-tpfdsr",
+      "action": "Activate u04-tpfed9",
       "method": "POST",
       "path": "/api/v1/users",
       "request": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...HAAADm+TtD0FAAA= (1748112 chars)",
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...HAAAOHeROm8FAAA= (1748112 chars)",
         "parameters": "eyJMb2dOIjoxNCwiTG9nTnRoUm9vdCI6...bHRTY2FsZSI6NDV9 (380 chars)",
         "profile": "compact",
-        "public_key": "AgAAAAAAAAAFAAAAAAAAAABAAAAAAAAA...HQoYmQnktY4vHQ== (2097336 chars)",
-        "relinearization_key": "AAAAAAAAAAAFAAAAAAAAAAEAAAAAAAAA...kgBEi51XVAj9GA== (10486744 chars)",
-        "user_id": "u04-tpfdsr"
+        "public_key": "AgAAAAAAAAAFAAAAAAAAAABAAAAAAAAA...fBDS/KDGLL5NDQ== (2097336 chars)",
+        "relinearization_key": "AAAAAAAAAAAFAAAAAAAAAAEAAAAAAAAA...PAa+V+3CZhYsBQ== (10486744 chars)",
+        "user_id": "u04-tpfed9"
       },
       "status": 201,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...HAAADm+TtD0FAAA= (1748112 chars)",
-        "user_id": "u04-tpfdsr"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...HAAAOHeROm8FAAA= (1748112 chars)",
+        "user_id": "u04-tpfed9"
       },
       "checks": [
         {
@@ -35,14 +35,14 @@
     {
       "action": "Topup 100000",
       "method": "POST",
-      "path": "/api/v1/users/u04-tpfdsr/topups",
+      "path": "/api/v1/users/u04-tpfed9/topups",
       "request": {
-        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...FQAAAaebIrMBAAA= (1748112 chars)"
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...CQAALyMF3JwIAAA= (1748112 chars)"
       },
       "status": 200,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...EQAADxYv1/AGAAA= (1748112 chars)",
-        "user_id": "u04-tpfdsr"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...BgAAZ5qWFgwOAAA= (1748112 chars)",
+        "user_id": "u04-tpfed9"
       },
       "checks": [
         {
@@ -54,9 +54,9 @@
         {
           "label": "saldo setelah topup 100000",
           "expected": "100000",
-          "raw_decrypted": "100000.00000000003",
-          "abs_error": "2.910383e-11",
-          "rel_error": "2.910383e-16",
+          "raw_decrypted": "100000.00000000009",
+          "abs_error": "8.731149e-11",
+          "rel_error": "8.731149e-16",
           "ok": true
         }
       ]
@@ -64,14 +64,14 @@
     {
       "action": "Topup 25000.5",
       "method": "POST",
-      "path": "/api/v1/users/u04-tpfdsr/topups",
+      "path": "/api/v1/users/u04-tpfed9/topups",
       "request": {
-        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AgAA5BRGvigYAAA= (1748112 chars)"
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...FgAAsj5ZXOYWAAA= (1748112 chars)"
       },
       "status": 200,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...FAAA8yp1lRkfAAA= (1748112 chars)",
-        "user_id": "u04-tpfdsr"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...HAAAGFn+cvIEAAA= (1748112 chars)",
+        "user_id": "u04-tpfed9"
       },
       "checks": [
         {
@@ -83,9 +83,9 @@
         {
           "label": "saldo setelah topup 25000.5",
           "expected": "125000.5",
-          "raw_decrypted": "125000.50000000004",
-          "abs_error": "4.365575e-11",
-          "rel_error": "3.492446e-16",
+          "raw_decrypted": "125000.50000000009",
+          "abs_error": "8.731149e-11",
+          "rel_error": "6.984891e-16",
           "ok": true
         }
       ]
@@ -93,14 +93,14 @@
     {
       "action": "Topup 0.75",
       "method": "POST",
-      "path": "/api/v1/users/u04-tpfdsr/topups",
+      "path": "/api/v1/users/u04-tpfed9/topups",
       "request": {
-        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...FgAAhHjsx/cPAAA= (1748112 chars)"
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...HQAAIcYtdX4BAAA= (1748112 chars)"
       },
       "status": 200,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...CwAAdiNwXREPAAA= (1748112 chars)",
-        "user_id": "u04-tpfdsr"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...GQAAOR8s6HAGAAA= (1748112 chars)",
+        "user_id": "u04-tpfed9"
       },
       "checks": [
         {
@@ -112,9 +112,9 @@
         {
           "label": "saldo setelah topup 0.75",
           "expected": "125001.25",
-          "raw_decrypted": "125001.25",
-          "abs_error": "0.000000e+00",
-          "rel_error": "0.000000e+00",
+          "raw_decrypted": "125001.25000000015",
+          "abs_error": "1.455192e-10",
+          "rel_error": "1.164142e-15",
           "ok": true
         }
       ]
@@ -122,14 +122,14 @@
     {
       "action": "Topup 33333.33",
       "method": "POST",
-      "path": "/api/v1/users/u04-tpfdsr/topups",
+      "path": "/api/v1/users/u04-tpfed9/topups",
       "request": {
-        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...FwAAIRdVVKoAAAA= (1748112 chars)"
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...EgAAUjMFCsoOAAA= (1748112 chars)"
       },
       "status": 200,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AgAAlzrFsbsPAAA= (1748112 chars)",
-        "user_id": "u04-tpfdsr"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...DAAAi1Ix8joVAAA= (1748112 chars)",
+        "user_id": "u04-tpfed9"
       },
       "checks": [
         {
@@ -141,9 +141,9 @@
         {
           "label": "saldo setelah topup 33333.33",
           "expected": "158334.58",
-          "raw_decrypted": "158334.58000000002",
-          "abs_error": "1.629815e-11",
-          "rel_error": "1.029348e-16",
+          "raw_decrypted": "158334.58000000013",
+          "abs_error": "1.327135e-10",
+          "rel_error": "8.381837e-16",
           "ok": true
         }
       ]
@@ -151,14 +151,14 @@
     {
       "action": "Topup 1000000",
       "method": "POST",
-      "path": "/api/v1/users/u04-tpfdsr/topups",
+      "path": "/api/v1/users/u04-tpfed9/topups",
       "request": {
-        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...FgAAxeTCHTcWAAA= (1748112 chars)"
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AwAAUglU/pwTAAA= (1748112 chars)"
       },
       "status": 200,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...GAAAW5+Wz/IFAAA= (1748112 chars)",
-        "user_id": "u04-tpfdsr"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...EAAA3NuT8NcIAAA= (1748112 chars)",
+        "user_id": "u04-tpfed9"
       },
       "checks": [
         {
@@ -180,14 +180,14 @@
     {
       "action": "Topup 12.34",
       "method": "POST",
-      "path": "/api/v1/users/u04-tpfdsr/topups",
+      "path": "/api/v1/users/u04-tpfed9/topups",
       "request": {
-        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AwAAg76EOc0UAAA= (1748112 chars)"
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...HAAAR+h/tgwfAAA= (1748112 chars)"
       },
       "status": 200,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...HAAA3l0bCcAaAAA= (1748112 chars)",
-        "user_id": "u04-tpfdsr"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...DQAAIkQip+QHAAA= (1748112 chars)",
+        "user_id": "u04-tpfed9"
       },
       "checks": [
         {
@@ -199,9 +199,9 @@
         {
           "label": "saldo setelah topup 12.34",
           "expected": "1158346.92",
-          "raw_decrypted": "1.1583469200000002e+06",
-          "abs_error": "1.583248e-10",
-          "rel_error": "1.366817e-16",
+          "raw_decrypted": "1.1583469200000004e+06",
+          "abs_error": "3.911555e-10",
+          "rel_error": "3.376842e-16",
           "ok": true
         }
       ]
@@ -209,14 +209,14 @@
     {
       "action": "Topup 7",
       "method": "POST",
-      "path": "/api/v1/users/u04-tpfdsr/topups",
+      "path": "/api/v1/users/u04-tpfed9/topups",
       "request": {
-        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...DAAAw5/p3EEAAAA= (1748112 chars)"
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAA60fHEFMHAAA= (1748112 chars)"
       },
       "status": 200,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...CAAAof0E5gEbAAA= (1748112 chars)",
-        "user_id": "u04-tpfdsr"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...DQAADYzptzcPAAA= (1748112 chars)",
+        "user_id": "u04-tpfed9"
       },
       "checks": [
         {
@@ -236,13 +236,13 @@
       ]
     },
     {
-      "action": "CheckBalance u04-tpfdsr",
+      "action": "CheckBalance u04-tpfed9",
       "method": "GET",
-      "path": "/api/v1/users/u04-tpfdsr/balance",
+      "path": "/api/v1/users/u04-tpfed9/balance",
       "status": 200,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...CAAAof0E5gEbAAA= (1748112 chars)",
-        "user_id": "u04-tpfdsr"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...DQAADYzptzcPAAA= (1748112 chars)",
+        "user_id": "u04-tpfed9"
       },
       "checks": [
         {

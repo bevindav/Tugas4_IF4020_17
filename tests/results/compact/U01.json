@@ -7,21 +7,21 @@
   "result": "PASS",
   "steps": [
     {
-      "action": "Activate u01-tpfdsr",
+      "action": "Activate u01-tpfed9",
       "method": "POST",
       "path": "/api/v1/users",
       "request": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...CwAAnnYlFTUZAAA= (1748112 chars)",
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...GwAAun3KoS8QAAA= (1748112 chars)",
         "parameters": "eyJMb2dOIjoxNCwiTG9nTnRoUm9vdCI6...bHRTY2FsZSI6NDV9 (380 chars)",
         "profile": "compact",
-        "public_key": "AgAAAAAAAAAFAAAAAAAAAABAAAAAAAAA...6xCX8vVMm1OTBg== (2097336 chars)",
-        "relinearization_key": "AAAAAAAAAAAFAAAAAAAAAAEAAAAAAAAA...KB9EfFYcNwCrDg== (10486744 chars)",
-        "user_id": "u01-tpfdsr"
+        "public_key": "AgAAAAAAAAAFAAAAAAAAAABAAAAAAAAA...lhynogpD8mHPAw== (2097336 chars)",
+        "relinearization_key": "AAAAAAAAAAAFAAAAAAAAAAEAAAAAAAAA...fB0BHF53+eDkHw== (10486744 chars)",
+        "user_id": "u01-tpfed9"
       },
       "status": 201,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...CwAAnnYlFTUZAAA= (1748112 chars)",
-        "user_id": "u01-tpfdsr"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...GwAAun3KoS8QAAA= (1748112 chars)",
+        "user_id": "u01-tpfed9"
       },
       "checks": [
         {
@@ -33,21 +33,21 @@
         {
           "label": "saldo di respons Activate",
           "expected": "0",
-          "raw_decrypted": "-1.5830256997471895e-11",
-          "abs_error": "1.583026e-11",
+          "raw_decrypted": "-1.1532159572808734e-10",
+          "abs_error": "1.153216e-10",
           "rel_error": "tidak terdefinisi (y=0)",
           "ok": true
         }
       ]
     },
     {
-      "action": "CheckBalance u01-tpfdsr",
+      "action": "CheckBalance u01-tpfed9",
       "method": "GET",
-      "path": "/api/v1/users/u01-tpfdsr/balance",
+      "path": "/api/v1/users/u01-tpfed9/balance",
       "status": 200,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...CwAAnnYlFTUZAAA= (1748112 chars)",
-        "user_id": "u01-tpfdsr"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...GwAAun3KoS8QAAA= (1748112 chars)",
+        "user_id": "u01-tpfed9"
       },
       "checks": [
         {
@@ -59,8 +59,8 @@
         {
           "label": "saldo CheckBalance",
           "expected": "0",
-          "raw_decrypted": "-1.5830256997471895e-11",
-          "abs_error": "1.583026e-11",
+          "raw_decrypted": "-1.1532159572808734e-10",
+          "abs_error": "1.153216e-10",
           "rel_error": "tidak terdefinisi (y=0)",
           "ok": true
         }

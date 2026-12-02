@@ -1,0 +1,36 @@
+profile,sequence,op,operation,value,expected,raw_decrypted,abs_error,rel_error,within_tolerance
+standard,1,1,topup 500000,saldo,500000,500000.0000000001,1.164153e-10,2.328306e-16,true
+standard,1,2,transact demo-12500 q=2 tanpa diskon,tagihan,25000,25000.00000377334,3.773341e-06,1.509336e-10,true
+standard,1,2,transact demo-12500 q=2 tanpa diskon,saldo,475000,474999.99999622675,3.773253e-06,7.943691e-12,true
+standard,1,3,transact coffee-250g q=1 HEMAT10,tagihan,61200,61200.00001742812,1.742812e-05,2.847733e-10,true
+standard,1,3,transact coffee-250g q=1 HEMAT10,saldo,413800,413799.99997879856,2.120144e-05,5.123596e-11,true
+standard,1,4,transact demo-12500 q=2 DEMO10-500,tagihan,22000,22000.00000275926,2.759261e-06,1.254210e-10,true
+standard,1,4,transact demo-12500 q=2 DEMO10-500,saldo,391800,391799.9999760394,2.396060e-05,6.115519e-11,true
+standard,2,1,topup 250000.5,saldo,641800.5,641800.4999760395,2.396049e-05,3.733323e-11,true
+standard,2,2,transact mug-ceramic q=3 tanpa diskon,tagihan,150000,150000.00001846018,1.846018e-05,1.230679e-10,true
+standard,2,2,transact mug-ceramic q=3 tanpa diskon,saldo,491800.5,491800.4999575793,4.242070e-05,8.625590e-11,true
+standard,2,3,transact tea-green-50 q=2 POTONGAN3000,tagihan,81000,81000.00001772781,1.772781e-05,2.188619e-10,true
+standard,2,3,transact tea-green-50 q=2 POTONGAN3000,saldo,410800.5,410800.4999398516,6.014842e-05,1.464176e-10,true
+standard,2,4,transact keyboard-mech q=1 HEMAT15-3000,tagihan,273250,273250.00005337363,5.337363e-05,1.953289e-10,true
+standard,2,4,transact keyboard-mech q=1 HEMAT15-3000,saldo,137550.5,137550.4998864779,1.135221e-04,8.253122e-10,true
+standard,3,1,topup 1000000,saldo,1137550.5,1.1375504998864778e+06,1.135222e-04,9.979528e-11,true
+standard,3,2,transact headphones q=1 tanpa diskon,tagihan,450000,450000.0001334691,1.334691e-04,2.965980e-10,true
+standard,3,2,transact headphones q=1 tanpa diskon,saldo,687550.5,687550.4997530088,2.469912e-04,3.592335e-10,true
+standard,3,3,transact mouse-wireless q=2 HEMAT20,tagihan,240000,239999.9999820422,1.795779e-05,7.482413e-11,true
+standard,3,3,transact mouse-wireless q=2 HEMAT20,saldo,447550.5,447550.4997709666,2.290334e-04,5.117487e-10,true
+standard,3,4,transact backpack q=1 HEMAT10-1000,tagihan,246500,246499.9999579923,4.200771e-05,1.704167e-10,true
+standard,3,4,transact backpack q=1 HEMAT10-1000,saldo,201050.5,201050.4998129743,1.870257e-04,9.302424e-10,true
+standard,4,1,topup 75000.25,saldo,276050.75,276050.74981297425,1.870258e-04,6.775050e-10,true
+standard,4,2,transact pen-gel q=5 tanpa diskon,tagihan,45000,44999.99999526001,4.739988e-06,1.053331e-10,true
+standard,4,2,transact pen-gel q=5 tanpa diskon,saldo,231050.75,231050.74981771418,1.822858e-04,7.889428e-10,true
+standard,4,3,transact notebook-a5 q=4 FLASH25,tagihan,54000,54000.00000084673,8.467323e-07,1.568023e-11,true
+standard,4,3,transact notebook-a5 q=4 FLASH25,saldo,177050.75,177050.74981686746,1.831325e-04,1.034351e-09,true
+standard,4,4,transact usb-cable q=3 POTONGAN1000,tagihan,104000,103999.9999814819,1.851810e-05,1.780586e-10,true
+standard,4,4,transact usb-cable q=3 POTONGAN1000,saldo,73050.75,73050.74983538556,1.646144e-04,2.253426e-09,true
+standard,5,1,topup 1500000,saldo,1573050.75,1.573050749835386e+06,1.646141e-04,1.046464e-10,true
+standard,5,2,transact webcam q=2 tanpa diskon,tagihan,770000,769999.9999857373,1.426274e-05,1.852304e-11,true
+standard,5,2,transact webcam q=2 tanpa diskon,saldo,803050.75,803050.7498496487,1.503513e-04,1.872252e-10,true
+standard,5,3,transact power-bank q=1 HEMAT15,tagihan,250750,250749.99997164262,2.835738e-05,1.130902e-10,true
+standard,5,3,transact power-bank q=1 HEMAT15,saldo,552300.75,552300.749878006,1.219939e-04,2.208832e-10,true
+standard,5,4,transact microphone-usb q=1 HEMAT15-3000,tagihan,439000,439000.0001083639,1.083639e-04,2.468426e-10,true
+standard,5,4,transact microphone-usb q=1 HEMAT15-3000,saldo,113300.75,113300.7497696421,2.303579e-04,2.033154e-09,true
