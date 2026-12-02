@@ -1,0 +1,635 @@
+{
+  "id": "U08",
+  "scenario": "JSON/tipe salah, Base64 invalid, biner gagal load, ciphertext termodifikasi yang masih valid",
+  "expectation": "Input tidak valid menghasilkan 400 tanpa mengubah data; ciphertext termodifikasi yang formatnya valid diterima karena CKKS tidak mengautentikasi ciphertext",
+  "profile": "standard",
+  "tolerance": "uang: abs(hasil - acuan) <= 0.05; ID/kuantitas: abs(hasil - round(hasil)) <= 0.1",
+  "result": "PASS",
+  "steps": [
+    {
+      "action": "Activate u08-tpfdtd",
+      "method": "POST",
+      "path": "/api/v1/users",
+      "request": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABh0xqcWRkAAA== (3495740 chars)",
+        "parameters": "eyJMb2dOIjoxNSwiTG9nTnRoUm9vdCI6...bHRTY2FsZSI6NDV9 (380 chars)",
+        "profile": "standard",
+        "public_key": "AgAAAAAAAAAFAAAAAAAAAACAAAAAAAAA...bhAAMv5CcVcPCg== (4194488 chars)",
+        "relinearization_key": "AAAAAAAAAAAFAAAAAAAAAAEAAAAAAAAA...Gw7OQLVz0dQWAQ== (20972504 chars)",
+        "user_id": "u08-tpfdtd"
+      },
+      "status": 201,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABh0xqcWRkAAA== (3495740 chars)",
+        "user_id": "u08-tpfdtd"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "201",
+          "actual": "201",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Topup 50000",
+      "method": "POST",
+      "path": "/api/v1/users/u08-tpfdtd/topups",
+      "request": {
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AADUCisrdRAAAA== (3495740 chars)"
+      },
+      "status": 200,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAA03nbHzgkAAA== (3495740 chars)",
+        "user_id": "u08-tpfdtd"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Transact demo-12500 q=2 diskon=\"DEMO10-500\"",
+      "method": "POST",
+      "path": "/api/v1/users/u08-tpfdtd/transactions",
+      "request": {
+        "discount_id": "DEMO10-500",
+        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABwIZ4tmBsAAA== (3495740 chars)",
+        "product_id": "demo-12500",
+        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAD840lDFhAAAA== (3495740 chars)"
+      },
+      "status": 201,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AACqG6WFmQ0AAA== (2097596 chars)",
+        "total_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABz41IhUR0AAA== (2097596 chars)",
+        "transaction_id": "d9b315c4-8e39-49f8-aa29-f6a12044065a"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "201",
+          "actual": "201",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Topup: body kosong",
+      "method": "POST",
+      "path": "/api/v1/users/u08-tpfdtd/topups",
+      "status": 400,
+      "response": {
+        "error": {
+          "code": "invalid_request",
+          "message": "invalid JSON"
+        }
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "400",
+          "actual": "400",
+          "ok": true
+        },
+        {
+          "label": "ciphertext saldo tidak berubah",
+          "expected": "identik",
+          "actual": "true",
+          "ok": true
+        },
+        {
+          "label": "jumlah riwayat tidak berubah",
+          "expected": "1",
+          "actual": "1",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Topup: JSON rusak",
+      "method": "POST",
+      "path": "/api/v1/users/u08-tpfdtd/topups",
+      "request": "{\"amount_ciphertext\":",
+      "status": 400,
+      "response": {
+        "error": {
+          "code": "invalid_request",
+          "message": "invalid JSON"
+        }
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "400",
+          "actual": "400",
+          "ok": true
+        },
+        {
+          "label": "ciphertext saldo tidak berubah",
+          "expected": "identik",
+          "actual": "true",
+          "ok": true
+        },
+        {
+          "label": "jumlah riwayat tidak berubah",
+          "expected": "1",
+          "actual": "1",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Topup: tipe salah (angka, bukan string)",
+      "method": "POST",
+      "path": "/api/v1/users/u08-tpfdtd/topups",
+      "request": {
+        "amount_ciphertext": 12345
+      },
+      "status": 400,
+      "response": {
+        "error": {
+          "code": "invalid_request",
+          "message": "invalid JSON"
+        }
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "400",
+          "actual": "400",
+          "ok": true
+        },
+        {
+          "label": "ciphertext saldo tidak berubah",
+          "expected": "identik",
+          "actual": "true",
+          "ok": true
+        },
+        {
+          "label": "jumlah riwayat tidak berubah",
+          "expected": "1",
+          "actual": "1",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Topup: field tidak dikenal",
+      "method": "POST",
+      "path": "/api/v1/users/u08-tpfdtd/topups",
+      "request": {
+        "amount": 1000,
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAMk4NaQxgAAA== (3495740 chars)"
+      },
+      "status": 400,
+      "response": {
+        "error": {
+          "code": "invalid_request",
+          "message": "invalid JSON"
+        }
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "400",
+          "actual": "400",
+          "ok": true
+        },
+        {
+          "label": "ciphertext saldo tidak berubah",
+          "expected": "identik",
+          "actual": "true",
+          "ok": true
+        },
+        {
+          "label": "jumlah riwayat tidak berubah",
+          "expected": "1",
+          "actual": "1",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Topup: Base64 invalid",
+      "method": "POST",
+      "path": "/api/v1/users/u08-tpfdtd/topups",
+      "request": {
+        "amount_ciphertext": "@@bukan-base64@@"
+      },
+      "status": 400,
+      "response": {
+        "error": {
+          "code": "invalid_ciphertext",
+          "message": "amount_ciphertext must be standard Base64"
+        }
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "400",
+          "actual": "400",
+          "ok": true
+        },
+        {
+          "label": "ciphertext saldo tidak berubah",
+          "expected": "identik",
+          "actual": "true",
+          "ok": true
+        },
+        {
+          "label": "jumlah riwayat tidak berubah",
+          "expected": "1",
+          "actual": "1",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Topup: Base64 URL-safe (bukan standar RFC 4648)",
+      "method": "POST",
+      "path": "/api/v1/users/u08-tpfdtd/topups",
+      "request": {
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...gAAAAMk4NaQxgAAA (3495738 chars)"
+      },
+      "status": 400,
+      "response": {
+        "error": {
+          "code": "invalid_ciphertext",
+          "message": "amount_ciphertext must be standard Base64"
+        }
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "400",
+          "actual": "400",
+          "ok": true
+        },
+        {
+          "label": "ciphertext saldo tidak berubah",
+          "expected": "identik",
+          "actual": "true",
+          "ok": true
+        },
+        {
+          "label": "jumlah riwayat tidak berubah",
+          "expected": "1",
+          "actual": "1",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Topup: biner bukan ciphertext",
+      "method": "POST",
+      "path": "/api/v1/users/u08-tpfdtd/topups",
+      "request": {
+        "amount_ciphertext": "YnVrYW4gY2lwaGVydGV4dCBsYXR0aWdv"
+      },
+      "status": 400,
+      "response": {
+        "error": {
+          "code": "invalid_ciphertext",
+          "message": "invalid ciphertext operation: in...len out of range (117 chars)"
+        }
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "400",
+          "actual": "400",
+          "ok": true
+        },
+        {
+          "label": "ciphertext saldo tidak berubah",
+          "expected": "identik",
+          "actual": "true",
+          "ok": true
+        },
+        {
+          "label": "jumlah riwayat tidak berubah",
+          "expected": "1",
+          "actual": "1",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Topup: ciphertext terpotong",
+      "method": "POST",
+      "path": "/api/v1/users/u08-tpfdtd/topups",
+      "request": {
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABcVlMhWgsAAPaI (1747868 chars)"
+      },
+      "status": 400,
+      "response": {
+        "error": {
+          "code": "invalid_ciphertext",
+          "message": "invalid ciphertext operation: in...ice[uint64]: EOF (140 chars)"
+        }
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "400",
+          "actual": "400",
+          "ok": true
+        },
+        {
+          "label": "ciphertext saldo tidak berubah",
+          "expected": "identik",
+          "actual": "true",
+          "ok": true
+        },
+        {
+          "label": "jumlah riwayat tidak berubah",
+          "expected": "1",
+          "actual": "1",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Topup: ciphertext dari profil compact",
+      "method": "POST",
+      "path": "/api/v1/users/u08-tpfdtd/topups",
+      "request": {
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...DgAARZetvAAKAAA= (1748112 chars)"
+      },
+      "status": 400,
+      "response": {
+        "error": {
+          "code": "invalid_ciphertext",
+          "message": "invalid ciphertext operation: ciphertext does not match CKKS profile"
+        }
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "400",
+          "actual": "400",
+          "ok": true
+        },
+        {
+          "label": "ciphertext saldo tidak berubah",
+          "expected": "identik",
+          "actual": "true",
+          "ok": true
+        },
+        {
+          "label": "jumlah riwayat tidak berubah",
+          "expected": "1",
+          "actual": "1",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Transact: kuantitas bertipe angka",
+      "method": "POST",
+      "path": "/api/v1/users/u08-tpfdtd/transactions",
+      "request": {
+        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAChKifGzA0AAA== (3495740 chars)",
+        "product_id": "demo-12500",
+        "quantity_ciphertext": 2
+      },
+      "status": 400,
+      "response": {
+        "error": {
+          "code": "invalid_request",
+          "message": "invalid JSON, product_id, or discount_id"
+        }
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "400",
+          "actual": "400",
+          "ok": true
+        },
+        {
+          "label": "ciphertext saldo tidak berubah",
+          "expected": "identik",
+          "actual": "true",
+          "ok": true
+        },
+        {
+          "label": "jumlah riwayat tidak berubah",
+          "expected": "1",
+          "actual": "1",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Transact: metadata Base64 invalid",
+      "method": "POST",
+      "path": "/api/v1/users/u08-tpfdtd/transactions",
+      "request": {
+        "metadata_ciphertext": "!!",
+        "product_id": "demo-12500",
+        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAMk4NaQxgAAA== (3495740 chars)"
+      },
+      "status": 400,
+      "response": {
+        "error": {
+          "code": "invalid_ciphertext",
+          "message": "metadata_ciphertext must be standard Base64"
+        }
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "400",
+          "actual": "400",
+          "ok": true
+        },
+        {
+          "label": "ciphertext saldo tidak berubah",
+          "expected": "identik",
+          "actual": "true",
+          "ok": true
+        },
+        {
+          "label": "jumlah riwayat tidak berubah",
+          "expected": "1",
+          "actual": "1",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Transact: product_id kosong",
+      "method": "POST",
+      "path": "/api/v1/users/u08-tpfdtd/transactions",
+      "request": {
+        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAChKifGzA0AAA== (3495740 chars)",
+        "product_id": "",
+        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAMk4NaQxgAAA== (3495740 chars)"
+      },
+      "status": 400,
+      "response": {
+        "error": {
+          "code": "invalid_request",
+          "message": "invalid JSON, product_id, or discount_id"
+        }
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "400",
+          "actual": "400",
+          "ok": true
+        },
+        {
+          "label": "ciphertext saldo tidak berubah",
+          "expected": "identik",
+          "actual": "true",
+          "ok": true
+        },
+        {
+          "label": "jumlah riwayat tidak berubah",
+          "expected": "1",
+          "actual": "1",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Transact: kuantitas biner rusak",
+      "method": "POST",
+      "path": "/api/v1/users/u08-tpfdtd/transactions",
+      "request": {
+        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAChKifGzA0AAA== (3495740 chars)",
+        "product_id": "demo-12500",
+        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsiU2NhbGUiOnsiVmFsdWUiOiIweDEuMDAwMDAwMDAwMDAwMDAwMDAwMA=="
+      },
+      "status": 400,
+      "response": {
+        "error": {
+          "code": "invalid_ciphertext",
+          "message": "invalid ciphertext operation: invalid ciphertext: invalid character '\\x00' in string"
+        }
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "400",
+          "actual": "400",
+          "ok": true
+        },
+        {
+          "label": "ciphertext saldo tidak berubah",
+          "expected": "identik",
+          "actual": "true",
+          "ok": true
+        },
+        {
+          "label": "jumlah riwayat tidak berubah",
+          "expected": "1",
+          "actual": "1",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Activate dengan public_key bukan objek kunci",
+      "method": "POST",
+      "path": "/api/v1/users",
+      "request": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAD6mfFlJgcAAA== (3495740 chars)",
+        "parameters": "eyJMb2dOIjoxNSwiTG9nTnRoUm9vdCI6...bHRTY2FsZSI6NDV9 (380 chars)",
+        "profile": "standard",
+        "public_key": "YnVrYW4gcHVibGljIGtleQ==",
+        "relinearization_key": "AAAAAAAAAAAFAAAAAAAAAAEAAAAAAAAA...pRdMKfOuWa3uCw== (20972504 chars)",
+        "user_id": "u08-badkey-tpfdtd"
+      },
+      "status": 400,
+      "response": {
+        "error": {
+          "code": "invalid_crypto_context",
+          "message": "invalid public key: malformed binary object: runtime error: makeslice: len out of range"
+        }
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "400",
+          "actual": "400",
+          "ok": true
+        },
+        {
+          "label": "akun tidak terbentuk",
+          "expected": "404",
+          "actual": "404",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Topup: ciphertext diganti Enc_pk(1000000) oleh pihak lain (pk publik)",
+      "method": "POST",
+      "path": "/api/v1/users/u08-tpfdtd/topups",
+      "request": {
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABYRjHwUAsAAA== (3495740 chars)"
+      },
+      "status": 200,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAuMU/LrgMAAA== (2097596 chars)",
+        "user_id": "u08-tpfdtd"
+      },
+      "note": "Format valid sehingga server menerima; server tidak bisa membedakan ciphertext asli dan pengganti",
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "saldo setelah substitusi",
+          "expected": "1028000",
+          "raw_decrypted": "1.0279999991638171e+06",
+          "abs_error": "8.361829e-04",
+          "rel_error": "8.134074e-10",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Topup: Enc(1000) dengan satu bit koefisien diubah",
+      "method": "POST",
+      "path": "/api/v1/users/u08-tpfdtd/topups",
+      "request": {
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAMk4NaQxgAAA== (3495740 chars)"
+      },
+      "status": 200,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AADwj4HYbQkAAA== (2097596 chars)",
+        "user_id": "u08-tpfdtd"
+      },
+      "note": "Ciphertext termodifikasi tetap lolos validasi format; perubahan hanya terlihat setelah klien mendekripsi",
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "saldo setelah ciphertext termodifikasi",
+          "expected": "dicatat saja: 1029000",
+          "raw_decrypted": "1.6786291791171528e+31",
+          "abs_error": "1.678629e+31",
+          "rel_error": "1.631321e+25",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

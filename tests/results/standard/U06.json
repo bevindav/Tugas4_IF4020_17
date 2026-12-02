@@ -1,0 +1,123 @@
+{
+  "id": "U06",
+  "scenario": "Tagihan lebih besar dari saldo",
+  "expectation": "Server tetap mengurangi, klien mendeteksi saldo negatif",
+  "profile": "standard",
+  "tolerance": "uang: abs(hasil - acuan) <= 0.05; ID/kuantitas: abs(hasil - round(hasil)) <= 0.1",
+  "result": "PASS",
+  "steps": [
+    {
+      "action": "Activate u06-tpfdtd",
+      "method": "POST",
+      "path": "/api/v1/users",
+      "request": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABOmaOk7xAAAA== (3495740 chars)",
+        "parameters": "eyJMb2dOIjoxNSwiTG9nTnRoUm9vdCI6...bHRTY2FsZSI6NDV9 (380 chars)",
+        "profile": "standard",
+        "public_key": "AgAAAAAAAAAFAAAAAAAAAACAAAAAAAAA...YhA2dl7W4HTGEg== (4194488 chars)",
+        "relinearization_key": "AAAAAAAAAAAFAAAAAAAAAAEAAAAAAAAA...lQaM+/DMI7UDAQ== (20972504 chars)",
+        "user_id": "u06-tpfdtd"
+      },
+      "status": 201,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABOmaOk7xAAAA== (3495740 chars)",
+        "user_id": "u06-tpfdtd"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "201",
+          "actual": "201",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Topup 10000",
+      "method": "POST",
+      "path": "/api/v1/users/u06-tpfdtd/topups",
+      "request": {
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABS3wdi7QsAAA== (3495740 chars)"
+      },
+      "status": 200,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AACgeKsG3RwAAA== (3495740 chars)",
+        "user_id": "u06-tpfdtd"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Transact keyboard-mech q=1 diskon=\"\"",
+      "method": "POST",
+      "path": "/api/v1/users/u06-tpfdtd/transactions",
+      "request": {
+        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAA97YpdzhwAAA== (3495740 chars)",
+        "product_id": "keyboard-mech",
+        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAyeuC6Bh8AAA== (3495740 chars)"
+      },
+      "status": 201,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AACDXgovJAsAAA== (2097596 chars)",
+        "total_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAChvBz93BQAAA== (2097596 chars)",
+        "transaction_id": "dab15707-987c-4894-a687-e219788cdbce"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "201",
+          "actual": "201",
+          "ok": true
+        },
+        {
+          "label": "tagihan",
+          "expected": "325000",
+          "raw_decrypted": "325000.0121233361",
+          "abs_error": "1.212334e-02",
+          "rel_error": "3.730257e-08",
+          "ok": true
+        },
+        {
+          "label": "saldo setelah transaksi",
+          "expected": "-315000",
+          "raw_decrypted": "-315000.01212333597",
+          "abs_error": "1.212334e-02",
+          "rel_error": "3.848678e-08",
+          "ok": true
+        },
+        {
+          "label": "klien mendeteksi saldo negatif",
+          "expected": "saldo < 0",
+          "actual": "-315000.01212333597",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "CheckBalance u06-tpfdtd",
+      "method": "GET",
+      "path": "/api/v1/users/u06-tpfdtd/balance",
+      "status": 200,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AACDXgovJAsAAA== (2097596 chars)",
+        "user_id": "u06-tpfdtd"
+      },
+      "checks": [
+        {
+          "label": "saldo CheckBalance",
+          "expected": "-315000",
+          "raw_decrypted": "-315000.01212333597",
+          "abs_error": "1.212334e-02",
+          "rel_error": "3.848678e-08",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "id": "U02",
+  "scenario": "Restart klien dan server, impor kunci dan parameter lama",
+  "expectation": "Saldo dan riwayat tetap terdekripsi tanpa keygen baru",
+  "profile": "compact",
+  "tolerance": "uang: abs(hasil - acuan) <= 0.05; ID/kuantitas: abs(hasil - round(hasil)) <= 0.1",
+  "result": "PASS",
+  "steps": [
+    {
+      "action": "Activate u02-tpfdsr",
+      "method": "POST",
+      "path": "/api/v1/users",
+      "request": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...DAAA3cOyG+IcAAA= (1748112 chars)",
+        "parameters": "eyJMb2dOIjoxNCwiTG9nTnRoUm9vdCI6...bHRTY2FsZSI6NDV9 (380 chars)",
+        "profile": "compact",
+        "public_key": "AgAAAAAAAAAFAAAAAAAAAABAAAAAAAAA...WRkE5GErJsxGHA== (2097336 chars)",
+        "relinearization_key": "AAAAAAAAAAAFAAAAAAAAAAEAAAAAAAAA...PwiqtsePA+TKAQ== (10486744 chars)",
+        "user_id": "u02-tpfdsr"
+      },
+      "status": 201,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...DAAA3cOyG+IcAAA= (1748112 chars)",
+        "user_id": "u02-tpfdsr"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "201",
+          "actual": "201",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Topup 100000",
+      "method": "POST",
+      "path": "/api/v1/users/u02-tpfdsr/topups",
+      "request": {
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...GwAAOWLs/UkKAAA= (1748112 chars)"
+      },
+      "status": 200,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...CAAAFaatGSwHAAA= (1748112 chars)",
+        "user_id": "u02-tpfdsr"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Transact demo-12500 q=2 diskon=\"DEMO10-500\"",
+      "method": "POST",
+      "path": "/api/v1/users/u02-tpfdsr/transactions",
+      "request": {
+        "discount_id": "DEMO10-500",
+        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AgAA7Eiv5AMMAAA= (1748112 chars)",
+        "product_id": "demo-12500",
+        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...FwAAZ7vDUmgLAAA= (1748112 chars)"
+      },
+      "status": 201,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAA7XICXURoAAA== (1049020 chars)",
+        "total_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AACi9zTfywYAAA== (1049020 chars)",
+        "transaction_id": "4dd6a0e2-f27a-4374-af97-3fe535c7f424"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "201",
+          "actual": "201",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "CheckBalance u02-tpfdsr",
+      "method": "GET",
+      "path": "/api/v1/users/u02-tpfdsr/balance",
+      "status": 200,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAA7XICXURoAAA== (1049020 chars)",
+        "user_id": "u02-tpfdsr"
+      }
+    },
+    {
+      "action": "Ekspor kunci",
+      "note": "ExportZip: params.bin, secret.key, public.key, relin.key, account.json, idmap.json (9603781 byte)"
+    },
+    {
+      "action": "Restart",
+      "note": "Server HTTP ditutup dan koneksi DB diputus lalu dibuka ulang; objek kunci klien di memori dibuang"
+    },
+    {
+      "action": "Impor kunci",
+      "checks": [
+        {
+          "label": "public key hasil impor sama dengan sebelum restart (tanpa keygen)",
+          "expected": "true",
+          "actual": "true",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "CheckBalance u02-tpfdsr",
+      "method": "GET",
+      "path": "/api/v1/users/u02-tpfdsr/balance",
+      "status": 200,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAA7XICXURoAAA== (1049020 chars)",
+        "user_id": "u02-tpfdsr"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "ciphertext saldo di DB tidak berubah setelah restart",
+          "expected": "identik",
+          "actual": "true",
+          "ok": true
+        },
+        {
+          "label": "saldo setelah restart",
+          "expected": "78000",
+          "raw_decrypted": "77999.99998087151",
+          "abs_error": "1.912849e-05",
+          "rel_error": "2.452371e-10",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "GetTransact u02-tpfdsr",
+      "method": "GET",
+      "path": "/api/v1/users/u02-tpfdsr/transactions",
+      "status": 200,
+      "response": {
+        "transactions": [
+          {
+            "created_at": "2026-12-02T16:00:29.887733Z",
+            "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AgAA7Eiv5AMMAAA= (1748112 chars)",
+            "total_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AACi9zTfywYAAA== (1049020 chars)",
+            "transaction_id": "4dd6a0e2-f27a-4374-af97-3fe535c7f424"
+          }
+        ],
+        "user_id": "u02-tpfdsr"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "jumlah riwayat",
+          "expected": "1",
+          "actual": "1",
+          "ok": true
+        },
+        {
+          "label": "tagihan 4dd6a0e2-f27a-4374-af97-3fe535c7f424",
+          "expected": "22000",
+          "raw_decrypted": "22000.000019128514",
+          "abs_error": "1.912851e-05",
+          "rel_error": "8.694779e-10",
+          "ok": true
+        },
+        {
+          "label": "4dd6a0e2-f27a-4374-af97-3fe535c7f424 product_id",
+          "expected": "demo-12500",
+          "actual": "demo-12500",
+          "raw_decrypted": "12.000000000044142",
+          "abs_error": "4.414247e-11",
+          "rel_error": "3.678539e-12",
+          "ok": true
+        },
+        {
+          "label": "4dd6a0e2-f27a-4374-af97-3fe535c7f424 kuantitas",
+          "expected": "2",
+          "actual": "2",
+          "raw_decrypted": "1.9999999999956646",
+          "abs_error": "4.335421e-12",
+          "rel_error": "2.167710e-12",
+          "ok": true
+        },
+        {
+          "label": "4dd6a0e2-f27a-4374-af97-3fe535c7f424 discount_id",
+          "expected": "DEMO10-500",
+          "actual": "DEMO10-500",
+          "raw_decrypted": "0.9999999999396552",
+          "abs_error": "6.034484e-11",
+          "rel_error": "6.034484e-11",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

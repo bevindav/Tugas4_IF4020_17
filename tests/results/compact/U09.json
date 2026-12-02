@@ -1,0 +1,108 @@
+{
+  "id": "U09",
+  "scenario": "Relinearization key dari pasangan kunci lain",
+  "expectation": "Library menolak atau hasil dekripsi salah (bisa tanpa error)",
+  "profile": "compact",
+  "tolerance": "uang: abs(hasil - acuan) <= 0.05; ID/kuantitas: abs(hasil - round(hasil)) <= 0.1",
+  "result": "PASS",
+  "steps": [
+    {
+      "action": "Activate u09-tpfdsr",
+      "method": "POST",
+      "path": "/api/v1/users",
+      "request": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...CgAAs5P6rb4TAAA= (1748112 chars)",
+        "parameters": "eyJMb2dOIjoxNCwiTG9nTnRoUm9vdCI6...bHRTY2FsZSI6NDV9 (380 chars)",
+        "profile": "compact",
+        "public_key": "AgAAAAAAAAAFAAAAAAAAAABAAAAAAAAA...jBagwMcxQqlXAw== (2097336 chars)",
+        "relinearization_key": "AAAAAAAAAAAFAAAAAAAAAAEAAAAAAAAA...6xqnxGMedFsdDw== (10486744 chars)",
+        "user_id": "u09-tpfdsr"
+      },
+      "status": 201,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...CgAAs5P6rb4TAAA= (1748112 chars)",
+        "user_id": "u09-tpfdsr"
+      },
+      "note": "pk dari pasangan A, rlk dari pasangan B",
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "201",
+          "actual": "201",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Topup 100000",
+      "method": "POST",
+      "path": "/api/v1/users/u09-tpfdsr/topups",
+      "request": {
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...CQAANpewolcbAAA= (1748112 chars)"
+      },
+      "status": 200,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...FAAA6Kq5UBYPAAA= (1748112 chars)",
+        "user_id": "u09-tpfdsr"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "saldo setelah topup (tanpa relinearisasi)",
+          "expected": "100000",
+          "raw_decrypted": "100000",
+          "abs_error": "0.000000e+00",
+          "rel_error": "0.000000e+00",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Transact demo-12500 q=2 diskon=\"DEMO10-500\"",
+      "method": "POST",
+      "path": "/api/v1/users/u09-tpfdsr/transactions",
+      "request": {
+        "discount_id": "DEMO10-500",
+        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...CAAAGjegGy4GAAA= (1748112 chars)",
+        "product_id": "demo-12500",
+        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...HQAAx4l8I6cMAAA= (1748112 chars)"
+      },
+      "status": 201,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAB5awq01RMAAA== (1049020 chars)",
+        "total_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAZsqaADwEAAA== (1049020 chars)",
+        "transaction_id": "881bfeb0-a2af-49e1-9fc4-590c7551755b"
+      },
+      "note": "Server tidak mengembalikan error; relinearisasi memakai rlk yang salah",
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "201",
+          "actual": "201",
+          "ok": true
+        },
+        {
+          "label": "tagihan didekripsi kunci A",
+          "expected": "bukan 22000 (galat > toleransi)",
+          "raw_decrypted": "8.563691840300886e+30",
+          "abs_error": "8.563692e+30",
+          "rel_error": "3.892587e+26",
+          "ok": true
+        },
+        {
+          "label": "saldo didekripsi kunci A",
+          "expected": "bukan 78000 (galat > toleransi)",
+          "raw_decrypted": "-8.563691840300886e+30",
+          "abs_error": "8.563692e+30",
+          "rel_error": "1.097909e+26",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

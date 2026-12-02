@@ -1,0 +1,259 @@
+{
+  "id": "U04",
+  "scenario": "Topup berulang (bulat dan desimal)",
+  "expectation": "Saldo mendekati penjumlahan acuan di setiap langkah",
+  "profile": "standard",
+  "tolerance": "uang: abs(hasil - acuan) <= 0.05; ID/kuantitas: abs(hasil - round(hasil)) <= 0.1",
+  "result": "PASS",
+  "steps": [
+    {
+      "action": "Activate u04-tpfdtd",
+      "method": "POST",
+      "path": "/api/v1/users",
+      "request": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABkIrMuDxUAAA== (3495740 chars)",
+        "parameters": "eyJMb2dOIjoxNSwiTG9nTnRoUm9vdCI6...bHRTY2FsZSI6NDV9 (380 chars)",
+        "profile": "standard",
+        "public_key": "AgAAAAAAAAAFAAAAAAAAAACAAAAAAAAA...FRytq6XKLzv6GQ== (4194488 chars)",
+        "relinearization_key": "AAAAAAAAAAAFAAAAAAAAAAEAAAAAAAAA...NgRhHFhkBZ/GAw== (20972504 chars)",
+        "user_id": "u04-tpfdtd"
+      },
+      "status": 201,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABkIrMuDxUAAA== (3495740 chars)",
+        "user_id": "u04-tpfdtd"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "201",
+          "actual": "201",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Topup 100000",
+      "method": "POST",
+      "path": "/api/v1/users/u04-tpfdtd/topups",
+      "request": {
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABgeaob0RwAAA== (3495740 chars)"
+      },
+      "status": 200,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AADDm45K4BEAAA== (3495740 chars)",
+        "user_id": "u04-tpfdtd"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "saldo setelah topup 100000",
+          "expected": "100000",
+          "raw_decrypted": "100000.00000000004",
+          "abs_error": "4.365575e-11",
+          "rel_error": "4.365575e-16",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Topup 25000.5",
+      "method": "POST",
+      "path": "/api/v1/users/u04-tpfdtd/topups",
+      "request": {
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAD6y+GURYAAA== (3495740 chars)"
+      },
+      "status": 200,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AADFhu/QMQgAAA== (3495740 chars)",
+        "user_id": "u04-tpfdtd"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "saldo setelah topup 25000.5",
+          "expected": "125000.5",
+          "raw_decrypted": "125000.5",
+          "abs_error": "0.000000e+00",
+          "rel_error": "0.000000e+00",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Topup 0.75",
+      "method": "POST",
+      "path": "/api/v1/users/u04-tpfdtd/topups",
+      "request": {
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AACRSfUurBwAAA== (3495740 chars)"
+      },
+      "status": 200,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABV0BUA3gQAAA== (3495740 chars)",
+        "user_id": "u04-tpfdtd"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "saldo setelah topup 0.75",
+          "expected": "125001.25",
+          "raw_decrypted": "125001.24999999991",
+          "abs_error": "8.731149e-11",
+          "rel_error": "6.984849e-16",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Topup 33333.33",
+      "method": "POST",
+      "path": "/api/v1/users/u04-tpfdtd/topups",
+      "request": {
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAe3yyJ5RwAAA== (3495740 chars)"
+      },
+      "status": 200,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAByr3OJwwEAAA== (3495740 chars)",
+        "user_id": "u04-tpfdtd"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "saldo setelah topup 33333.33",
+          "expected": "158334.58",
+          "raw_decrypted": "158334.5799999999",
+          "abs_error": "1.001172e-10",
+          "rel_error": "6.323140e-16",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Topup 1000000",
+      "method": "POST",
+      "path": "/api/v1/users/u04-tpfdtd/topups",
+      "request": {
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABjcbbzPgcAAA== (3495740 chars)"
+      },
+      "status": 200,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AADVICp9AgkAAA== (3495740 chars)",
+        "user_id": "u04-tpfdtd"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "saldo setelah topup 1000000",
+          "expected": "1158334.58",
+          "raw_decrypted": "1.15833458e+06",
+          "abs_error": "7.450581e-11",
+          "rel_error": "6.432149e-17",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Topup 12.34",
+      "method": "POST",
+      "path": "/api/v1/users/u04-tpfdtd/topups",
+      "request": {
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAD2jbmDahQAAA== (3495740 chars)"
+      },
+      "status": 200,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AADLruMAbR0AAA== (3495740 chars)",
+        "user_id": "u04-tpfdtd"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "saldo setelah topup 12.34",
+          "expected": "1158346.92",
+          "raw_decrypted": "1.1583469200000002e+06",
+          "abs_error": "1.583248e-10",
+          "rel_error": "1.366817e-16",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Topup 7",
+      "method": "POST",
+      "path": "/api/v1/users/u04-tpfdtd/topups",
+      "request": {
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AADNgfzIYwkAAA== (3495740 chars)"
+      },
+      "status": 200,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AACXMBHK0AYAAA== (3495740 chars)",
+        "user_id": "u04-tpfdtd"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "saldo setelah topup 7",
+          "expected": "1158353.92",
+          "raw_decrypted": "1.15835392e+06",
+          "abs_error": "7.450581e-11",
+          "rel_error": "6.432042e-17",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "CheckBalance u04-tpfdtd",
+      "method": "GET",
+      "path": "/api/v1/users/u04-tpfdtd/balance",
+      "status": 200,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AACXMBHK0AYAAA== (3495740 chars)",
+        "user_id": "u04-tpfdtd"
+      },
+      "checks": [
+        {
+          "label": "saldo akhir CheckBalance",
+          "expected": "1158353.92",
+          "raw_decrypted": "1.15835392e+06",
+          "abs_error": "7.450581e-11",
+          "rel_error": "6.432042e-17",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

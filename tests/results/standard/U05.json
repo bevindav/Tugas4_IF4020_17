@@ -1,0 +1,510 @@
+{
+  "id": "U05",
+  "scenario": "Diskon persen, potongan tetap, dan kombinasi; cek tagihan, saldo, dan GetTransact",
+  "expectation": "Tagihan, saldo, dan riwayat sesuai acuan",
+  "profile": "standard",
+  "tolerance": "uang: abs(hasil - acuan) <= 0.05; ID/kuantitas: abs(hasil - round(hasil)) <= 0.1",
+  "result": "PASS",
+  "steps": [
+    {
+      "action": "Activate u05-tpfdtd",
+      "method": "POST",
+      "path": "/api/v1/users",
+      "request": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AADmaHEAjBQAAA== (3495740 chars)",
+        "parameters": "eyJMb2dOIjoxNSwiTG9nTnRoUm9vdCI6...bHRTY2FsZSI6NDV9 (380 chars)",
+        "profile": "standard",
+        "public_key": "AgAAAAAAAAAFAAAAAAAAAACAAAAAAAAA...PQJcDpexZB94BA== (4194488 chars)",
+        "relinearization_key": "AAAAAAAAAAAFAAAAAAAAAAEAAAAAAAAA...dA5QmN2CoDeaFg== (20972504 chars)",
+        "user_id": "u05-tpfdtd"
+      },
+      "status": 201,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AADmaHEAjBQAAA== (3495740 chars)",
+        "user_id": "u05-tpfdtd"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "201",
+          "actual": "201",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Topup 1000000",
+      "method": "POST",
+      "path": "/api/v1/users/u05-tpfdtd/topups",
+      "request": {
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAB0VOjIOQIAAA== (3495740 chars)"
+      },
+      "status": 200,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABavVnJxRYAAA== (3495740 chars)",
+        "user_id": "u05-tpfdtd"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Transact demo-12500 q=3 diskon=\"\"",
+      "method": "POST",
+      "path": "/api/v1/users/u05-tpfdtd/transactions",
+      "request": {
+        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAksp2ZugkAAA== (3495740 chars)",
+        "product_id": "demo-12500",
+        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AACmfSypKQsAAA== (3495740 chars)"
+      },
+      "status": 201,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AACJy4F5tA0AAA== (2097596 chars)",
+        "total_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAA0Sze9hAgAAA== (2097596 chars)",
+        "transaction_id": "4d5f7a97-de34-416b-a967-2c1dfecafd78"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "201",
+          "actual": "201",
+          "ok": true
+        },
+        {
+          "label": "tagihan",
+          "expected": "37500",
+          "raw_decrypted": "37500.00139628515",
+          "abs_error": "1.396285e-03",
+          "rel_error": "3.723427e-08",
+          "ok": true
+        },
+        {
+          "label": "saldo setelah transaksi",
+          "expected": "962500",
+          "raw_decrypted": "962499.9986037157",
+          "abs_error": "1.396284e-03",
+          "rel_error": "1.450685e-09",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Transact coffee-250g q=2 diskon=\"HEMAT10\"",
+      "method": "POST",
+      "path": "/api/v1/users/u05-tpfdtd/transactions",
+      "request": {
+        "discount_id": "HEMAT10",
+        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAPurtgsxUAAA== (3495740 chars)",
+        "product_id": "coffee-250g",
+        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAXgkkwWQ8AAA== (3495740 chars)"
+      },
+      "status": 201,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AADk/5bt8RYAAA== (2097596 chars)",
+        "total_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AACmy/iLwhYAAA== (2097596 chars)",
+        "transaction_id": "75b4e933-286e-4f43-babd-50d8b97b993c"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "201",
+          "actual": "201",
+          "ok": true
+        },
+        {
+          "label": "tagihan",
+          "expected": "122400",
+          "raw_decrypted": "122400.00455080491",
+          "abs_error": "4.550805e-03",
+          "rel_error": "3.717978e-08",
+          "ok": true
+        },
+        {
+          "label": "saldo setelah transaksi",
+          "expected": "840100",
+          "raw_decrypted": "840099.9940529108",
+          "abs_error": "5.947089e-03",
+          "rel_error": "7.079025e-09",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Transact mug-ceramic q=1 diskon=\"POTONGAN3000\"",
+      "method": "POST",
+      "path": "/api/v1/users/u05-tpfdtd/transactions",
+      "request": {
+        "discount_id": "POTONGAN3000",
+        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAB49nsD+wQAAA== (3495740 chars)",
+        "product_id": "mug-ceramic",
+        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABozsuVSw8AAA== (3495740 chars)"
+      },
+      "status": 201,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAC2KoaIjRwAAA== (2097596 chars)",
+        "total_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAv1R5lZBoAAA== (2097596 chars)",
+        "transaction_id": "419cf15d-f3a7-42d8-895b-5f3d14e684b2"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "201",
+          "actual": "201",
+          "ok": true
+        },
+        {
+          "label": "tagihan",
+          "expected": "47000",
+          "raw_decrypted": "47000.001851573805",
+          "abs_error": "1.851574e-03",
+          "rel_error": "3.939519e-08",
+          "ok": true
+        },
+        {
+          "label": "saldo setelah transaksi",
+          "expected": "793100",
+          "raw_decrypted": "793099.9922013369",
+          "abs_error": "7.798663e-03",
+          "rel_error": "9.833140e-09",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Transact demo-12500 q=2 diskon=\"DEMO10-500\"",
+      "method": "POST",
+      "path": "/api/v1/users/u05-tpfdtd/transactions",
+      "request": {
+        "discount_id": "DEMO10-500",
+        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAD5sB+7zAcAAA== (3495740 chars)",
+        "product_id": "demo-12500",
+        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABsWyaPfQ0AAA== (3495740 chars)"
+      },
+      "status": 201,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABT1y1e3QoAAA== (2097596 chars)",
+        "total_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABjU1gqsBEAAA== (2097596 chars)",
+        "transaction_id": "fd5d12fe-3a33-4c6c-8c8b-2143ed63fe62"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "201",
+          "actual": "201",
+          "ok": true
+        },
+        {
+          "label": "tagihan",
+          "expected": "22000",
+          "raw_decrypted": "22000.000843079855",
+          "abs_error": "8.430799e-04",
+          "rel_error": "3.832181e-08",
+          "ok": true
+        },
+        {
+          "label": "saldo setelah transaksi",
+          "expected": "771100",
+          "raw_decrypted": "771099.9913582571",
+          "abs_error": "8.641743e-03",
+          "rel_error": "1.120703e-08",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Transact keyboard-mech q=1 diskon=\"HEMAT15-3000\"",
+      "method": "POST",
+      "path": "/api/v1/users/u05-tpfdtd/transactions",
+      "request": {
+        "discount_id": "HEMAT15-3000",
+        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAB1qwE7lhcAAA== (3495740 chars)",
+        "product_id": "keyboard-mech",
+        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABFRHtJYwkAAA== (3495740 chars)"
+      },
+      "status": 201,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAA53ukPugIAAA== (2097596 chars)",
+        "total_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAa+UNOIwgAAA== (2097596 chars)",
+        "transaction_id": "6593c145-9f98-46fc-b78b-6aafd9bf50f6"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "201",
+          "actual": "201",
+          "ok": true
+        },
+        {
+          "label": "tagihan",
+          "expected": "273250",
+          "raw_decrypted": "273250.010179183",
+          "abs_error": "1.017918e-02",
+          "rel_error": "3.725227e-08",
+          "ok": true
+        },
+        {
+          "label": "saldo setelah transaksi",
+          "expected": "497850",
+          "raw_decrypted": "497849.98117907415",
+          "abs_error": "1.882093e-02",
+          "rel_error": "3.780441e-08",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "GetTransact u05-tpfdtd",
+      "method": "GET",
+      "path": "/api/v1/users/u05-tpfdtd/transactions",
+      "status": 200,
+      "response": {
+        "transactions": [
+          {
+            "created_at": "2026-12-02T16:01:12.658546Z",
+            "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAB1qwE7lhcAAA== (3495740 chars)",
+            "total_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAa+UNOIwgAAA== (2097596 chars)",
+            "transaction_id": "6593c145-9f98-46fc-b78b-6aafd9bf50f6"
+          },
+          {
+            "created_at": "2026-12-02T16:01:11.844384Z",
+            "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAD5sB+7zAcAAA== (3495740 chars)",
+            "total_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABjU1gqsBEAAA== (2097596 chars)",
+            "transaction_id": "fd5d12fe-3a33-4c6c-8c8b-2143ed63fe62"
+          },
+          {
+            "created_at": "2026-12-02T16:01:11.00109Z",
+            "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAB49nsD+wQAAA== (3495740 chars)",
+            "total_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAv1R5lZBoAAA== (2097596 chars)",
+            "transaction_id": "419cf15d-f3a7-42d8-895b-5f3d14e684b2"
+          },
+          {
+            "created_at": "2026-12-02T16:01:10.21094Z",
+            "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAPurtgsxUAAA== (3495740 chars)",
+            "total_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AACmy/iLwhYAAA== (2097596 chars)",
+            "transaction_id": "75b4e933-286e-4f43-babd-50d8b97b993c"
+          },
+          {
+            "created_at": "2026-12-02T16:01:09.27557Z",
+            "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAksp2ZugkAAA== (3495740 chars)",
+            "total_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAA0Sze9hAgAAA== (2097596 chars)",
+            "transaction_id": "4d5f7a97-de34-416b-a967-2c1dfecafd78"
+          }
+        ],
+        "user_id": "u05-tpfdtd"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "jumlah riwayat",
+          "expected": "5",
+          "actual": "5",
+          "ok": true
+        },
+        {
+          "label": "tagihan 6593c145-9f98-46fc-b78b-6aafd9bf50f6",
+          "expected": "273250",
+          "raw_decrypted": "273250.010179183",
+          "abs_error": "1.017918e-02",
+          "rel_error": "3.725227e-08",
+          "ok": true
+        },
+        {
+          "label": "6593c145-9f98-46fc-b78b-6aafd9bf50f6 product_id",
+          "expected": "keyboard-mech",
+          "actual": "keyboard-mech",
+          "raw_decrypted": "24.999999999769543",
+          "abs_error": "2.304574e-10",
+          "rel_error": "9.218297e-12",
+          "ok": true
+        },
+        {
+          "label": "6593c145-9f98-46fc-b78b-6aafd9bf50f6 kuantitas",
+          "expected": "1",
+          "actual": "1",
+          "raw_decrypted": "0.999999999886378",
+          "abs_error": "1.136220e-10",
+          "rel_error": "1.136220e-10",
+          "ok": true
+        },
+        {
+          "label": "6593c145-9f98-46fc-b78b-6aafd9bf50f6 discount_id",
+          "expected": "HEMAT15-3000",
+          "actual": "HEMAT15-3000",
+          "raw_decrypted": "7.00000000009752",
+          "abs_error": "9.752021e-11",
+          "rel_error": "1.393146e-11",
+          "ok": true
+        },
+        {
+          "label": "tagihan fd5d12fe-3a33-4c6c-8c8b-2143ed63fe62",
+          "expected": "22000",
+          "raw_decrypted": "22000.000843079855",
+          "abs_error": "8.430799e-04",
+          "rel_error": "3.832181e-08",
+          "ok": true
+        },
+        {
+          "label": "fd5d12fe-3a33-4c6c-8c8b-2143ed63fe62 product_id",
+          "expected": "demo-12500",
+          "actual": "demo-12500",
+          "raw_decrypted": "11.999999999942624",
+          "abs_error": "5.737633e-11",
+          "rel_error": "4.781360e-12",
+          "ok": true
+        },
+        {
+          "label": "fd5d12fe-3a33-4c6c-8c8b-2143ed63fe62 kuantitas",
+          "expected": "2",
+          "actual": "2",
+          "raw_decrypted": "2.0000000001964438",
+          "abs_error": "1.964438e-10",
+          "rel_error": "9.822188e-11",
+          "ok": true
+        },
+        {
+          "label": "fd5d12fe-3a33-4c6c-8c8b-2143ed63fe62 discount_id",
+          "expected": "DEMO10-500",
+          "actual": "DEMO10-500",
+          "raw_decrypted": "1.0000000000573637",
+          "abs_error": "5.736367e-11",
+          "rel_error": "5.736367e-11",
+          "ok": true
+        },
+        {
+          "label": "tagihan 419cf15d-f3a7-42d8-895b-5f3d14e684b2",
+          "expected": "47000",
+          "raw_decrypted": "47000.001851573805",
+          "abs_error": "1.851574e-03",
+          "rel_error": "3.939519e-08",
+          "ok": true
+        },
+        {
+          "label": "419cf15d-f3a7-42d8-895b-5f3d14e684b2 product_id",
+          "expected": "mug-ceramic",
+          "actual": "mug-ceramic",
+          "raw_decrypted": "33.99999999980959",
+          "abs_error": "1.904112e-10",
+          "rel_error": "5.600331e-12",
+          "ok": true
+        },
+        {
+          "label": "419cf15d-f3a7-42d8-895b-5f3d14e684b2 kuantitas",
+          "expected": "1",
+          "actual": "1",
+          "raw_decrypted": "0.999999999678929",
+          "abs_error": "3.210709e-10",
+          "rel_error": "3.210709e-10",
+          "ok": true
+        },
+        {
+          "label": "419cf15d-f3a7-42d8-895b-5f3d14e684b2 discount_id",
+          "expected": "POTONGAN3000",
+          "actual": "POTONGAN3000",
+          "raw_decrypted": "9.999999999935106",
+          "abs_error": "6.489387e-11",
+          "rel_error": "6.489387e-12",
+          "ok": true
+        },
+        {
+          "label": "tagihan 75b4e933-286e-4f43-babd-50d8b97b993c",
+          "expected": "122400",
+          "raw_decrypted": "122400.00455080491",
+          "abs_error": "4.550805e-03",
+          "rel_error": "3.717978e-08",
+          "ok": true
+        },
+        {
+          "label": "75b4e933-286e-4f43-babd-50d8b97b993c product_id",
+          "expected": "coffee-250g",
+          "actual": "coffee-250g",
+          "raw_decrypted": "7.999999999820281",
+          "abs_error": "1.797194e-10",
+          "rel_error": "2.246492e-11",
+          "ok": true
+        },
+        {
+          "label": "75b4e933-286e-4f43-babd-50d8b97b993c kuantitas",
+          "expected": "2",
+          "actual": "2",
+          "raw_decrypted": "2.0000000000405187",
+          "abs_error": "4.051870e-11",
+          "rel_error": "2.025935e-11",
+          "ok": true
+        },
+        {
+          "label": "75b4e933-286e-4f43-babd-50d8b97b993c discount_id",
+          "expected": "HEMAT10",
+          "actual": "HEMAT10",
+          "raw_decrypted": "3.9999999999688347",
+          "abs_error": "3.116529e-11",
+          "rel_error": "7.791323e-12",
+          "ok": true
+        },
+        {
+          "label": "tagihan 4d5f7a97-de34-416b-a967-2c1dfecafd78",
+          "expected": "37500",
+          "raw_decrypted": "37500.00139628515",
+          "abs_error": "1.396285e-03",
+          "rel_error": "3.723427e-08",
+          "ok": true
+        },
+        {
+          "label": "4d5f7a97-de34-416b-a967-2c1dfecafd78 product_id",
+          "expected": "demo-12500",
+          "actual": "demo-12500",
+          "raw_decrypted": "11.999999999459266",
+          "abs_error": "5.407337e-10",
+          "rel_error": "4.506114e-11",
+          "ok": true
+        },
+        {
+          "label": "4d5f7a97-de34-416b-a967-2c1dfecafd78 kuantitas",
+          "expected": "3",
+          "actual": "3",
+          "raw_decrypted": "3.0000000005968737",
+          "abs_error": "5.968737e-10",
+          "rel_error": "1.989579e-10",
+          "ok": true
+        },
+        {
+          "label": "4d5f7a97-de34-416b-a967-2c1dfecafd78 discount_id",
+          "expected": "",
+          "raw_decrypted": "-1.975415516138235e-11",
+          "abs_error": "1.975416e-11",
+          "rel_error": "tidak terdefinisi (y=0)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "CheckBalance u05-tpfdtd",
+      "method": "GET",
+      "path": "/api/v1/users/u05-tpfdtd/balance",
+      "status": 200,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAA53ukPugIAAA== (2097596 chars)",
+        "user_id": "u05-tpfdtd"
+      },
+      "checks": [
+        {
+          "label": "saldo akhir CheckBalance",
+          "expected": "497850",
+          "raw_decrypted": "497849.98117907415",
+          "abs_error": "1.882093e-02",
+          "rel_error": "3.780441e-08",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

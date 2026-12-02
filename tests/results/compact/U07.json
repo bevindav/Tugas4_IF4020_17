@@ -1,0 +1,180 @@
+{
+  "id": "U07",
+  "scenario": "Perkalian ct x ct beruntun melewati kapasitas level tanpa bootstrapping",
+  "expectation": "Level dan scale tercatat tiap tahap; tahap melewati kapasitas ditolak library atau galat > toleransi",
+  "profile": "compact",
+  "tolerance": "uang: abs(hasil - acuan) <= 0.05; ID/kuantitas: abs(hasil - round(hasil)) <= 0.1",
+  "result": "PASS",
+  "steps": [
+    {
+      "action": "Tahap 0 Enc(1.5): level=4, log2(scale)=45.0000",
+      "checks": [
+        {
+          "label": "nilai",
+          "expected": "1.5",
+          "raw_decrypted": "1.4999999999929068",
+          "abs_error": "7.093215e-12",
+          "rel_error": "4.728810e-12",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Tahap 1 kali Enc(2) sebelum rescale: level=4, log2(scale)=90.0000"
+    },
+    {
+      "action": "Tahap 1 setelah relin+rescale: level=3, log2(scale)=45.0000",
+      "checks": [
+        {
+          "label": "nilai",
+          "expected": "3",
+          "raw_decrypted": "3.000000000036474",
+          "abs_error": "3.647393e-11",
+          "rel_error": "1.215798e-11",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Tahap 2 kali Enc(2) sebelum rescale: level=3, log2(scale)=90.0000"
+    },
+    {
+      "action": "Tahap 2 setelah relin+rescale: level=2, log2(scale)=45.0000",
+      "checks": [
+        {
+          "label": "nilai",
+          "expected": "6",
+          "raw_decrypted": "6.00000000002903",
+          "abs_error": "2.903011e-11",
+          "rel_error": "4.838352e-12",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Tahap 3 kali Enc(2) sebelum rescale: level=2, log2(scale)=90.0000"
+    },
+    {
+      "action": "Tahap 3 setelah relin+rescale: level=1, log2(scale)=45.0000",
+      "checks": [
+        {
+          "label": "nilai",
+          "expected": "12",
+          "raw_decrypted": "12.000000000253209",
+          "abs_error": "2.532090e-10",
+          "rel_error": "2.110075e-11",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Tahap 4 kali Enc(2) sebelum rescale: level=1, log2(scale)=90.0000"
+    },
+    {
+      "action": "Tahap 4 setelah relin+rescale: level=0, log2(scale)=45.0000",
+      "checks": [
+        {
+          "label": "nilai",
+          "expected": "24",
+          "raw_decrypted": "24.00000000054041",
+          "abs_error": "5.404104e-10",
+          "rel_error": "2.251710e-11",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Tahap 5 kali Enc(2) sebelum rescale: level=0, log2(scale)=90.0000",
+      "note": "Rescale ditolak library: cannot Rescale: input Ciphertext level is too low",
+      "checks": [
+        {
+          "label": "nilai tanpa rescale (scale melebihi modulus tersisa)",
+          "expected": "bukan 48 (galat > toleransi)",
+          "raw_decrypted": "1.0471636216062181e-10",
+          "abs_error": "4.800000e+01",
+          "rel_error": "1.000000e+00",
+          "ok": true
+        },
+        {
+          "label": "kapasitas level habis",
+          "expected": "tahap > 4",
+          "actual": "5",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Activate u07-tpfdsr",
+      "method": "POST",
+      "path": "/api/v1/users",
+      "request": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AQAAjkJhrQMJAAA= (1748112 chars)",
+        "parameters": "eyJMb2dOIjoxNCwiTG9nTnRoUm9vdCI6...bHRTY2FsZSI6NDV9 (380 chars)",
+        "profile": "compact",
+        "public_key": "AgAAAAAAAAAFAAAAAAAAAABAAAAAAAAA...Ogya4WVcQ1XjGg== (2097336 chars)",
+        "relinearization_key": "AAAAAAAAAAAFAAAAAAAAAAEAAAAAAAAA...sQwnU7FEjgguCQ== (10486744 chars)",
+        "user_id": "u07-tpfdsr"
+      },
+      "status": 201,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AQAAjkJhrQMJAAA= (1748112 chars)",
+        "user_id": "u07-tpfdsr"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "201",
+          "actual": "201",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "CheckBalance u07-tpfdsr",
+      "method": "GET",
+      "path": "/api/v1/users/u07-tpfdsr/balance",
+      "status": 200,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AQAAjkJhrQMJAAA= (1748112 chars)",
+        "user_id": "u07-tpfdsr"
+      }
+    },
+    {
+      "action": "Transact dengan Enc(q) level 1 (kurang dari 2 level untuk 2 perkalian)",
+      "method": "POST",
+      "path": "/api/v1/users/u07-tpfdsr/transactions",
+      "request": {
+        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...EAAA3o4CcbkMAAA= (1748112 chars)",
+        "product_id": "demo-12500",
+        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...GgAA8uY583AQAAA= (699472 chars)"
+      },
+      "status": 400,
+      "response": {
+        "error": {
+          "code": "invalid_ciphertext",
+          "message": "invalid ciphertext operation: ciphertext degree or level is invalid"
+        }
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "400",
+          "actual": "400",
+          "ok": true
+        },
+        {
+          "label": "ciphertext saldo tidak berubah",
+          "expected": "identik",
+          "actual": "true",
+          "ok": true
+        },
+        {
+          "label": "jumlah riwayat tidak berubah",
+          "expected": "0",
+          "actual": "0",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "id": "U10",
+  "scenario": "CheckBalance/Topup/Transact/GetTransact untuk akun belum aktif",
+  "expectation": "404 Not Found (sesuai dokumentasi API)",
+  "profile": "compact",
+  "tolerance": "uang: abs(hasil - acuan) <= 0.05; ID/kuantitas: abs(hasil - round(hasil)) <= 0.1",
+  "result": "PASS",
+  "steps": [
+    {
+      "action": "CheckBalance u10-ghost-tpfdsr",
+      "method": "GET",
+      "path": "/api/v1/users/u10-ghost-tpfdsr/balance",
+      "status": 404,
+      "response": {
+        "error": {
+          "code": "not_found",
+          "message": "account not found"
+        }
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "404",
+          "actual": "404",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Topup 1000",
+      "method": "POST",
+      "path": "/api/v1/users/u10-ghost-tpfdsr/topups",
+      "request": {
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...FgAAyE127FUKAAA= (1748112 chars)"
+      },
+      "status": 404,
+      "response": {
+        "error": {
+          "code": "not_found",
+          "message": "account, product, or discount not found"
+        }
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "404",
+          "actual": "404",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Transact demo-12500 q=1 diskon=\"\"",
+      "method": "POST",
+      "path": "/api/v1/users/u10-ghost-tpfdsr/transactions",
+      "request": {
+        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...BAAAgsKrjCQRAAA= (1748112 chars)",
+        "product_id": "demo-12500",
+        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...FwAA2pv7LKYSAAA= (1748112 chars)"
+      },
+      "status": 404,
+      "response": {
+        "error": {
+          "code": "not_found",
+          "message": "account, product, or discount not found"
+        }
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "404",
+          "actual": "404",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "GetTransact u10-ghost-tpfdsr",
+      "method": "GET",
+      "path": "/api/v1/users/u10-ghost-tpfdsr/transactions",
+      "status": 404,
+      "response": {
+        "error": {
+          "code": "not_found",
+          "message": "account not found"
+        }
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "404",
+          "actual": "404",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "CheckBalance u10-ghost-tpfdsr",
+      "method": "GET",
+      "path": "/api/v1/users/u10-ghost-tpfdsr/balance",
+      "status": 404,
+      "response": {
+        "error": {
+          "code": "not_found",
+          "message": "account not found"
+        }
+      },
+      "checks": [
+        {
+          "label": "akun tetap tidak ada setelah request ditolak",
+          "expected": "404",
+          "actual": "404",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

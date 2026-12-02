@@ -1,0 +1,70 @@
+{
+  "id": "U01",
+  "scenario": "Aktivasi dengan Enc(0), lalu CheckBalance",
+  "expectation": "Dekripsi saldo mendekati 0 dalam toleransi",
+  "profile": "standard",
+  "tolerance": "uang: abs(hasil - acuan) <= 0.05; ID/kuantitas: abs(hasil - round(hasil)) <= 0.1",
+  "result": "PASS",
+  "steps": [
+    {
+      "action": "Activate u01-tpfdtd",
+      "method": "POST",
+      "path": "/api/v1/users",
+      "request": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAB4WgW8dwQAAA== (3495740 chars)",
+        "parameters": "eyJMb2dOIjoxNSwiTG9nTnRoUm9vdCI6...bHRTY2FsZSI6NDV9 (380 chars)",
+        "profile": "standard",
+        "public_key": "AgAAAAAAAAAFAAAAAAAAAACAAAAAAAAA...vRUdFmNQV2cFFA== (4194488 chars)",
+        "relinearization_key": "AAAAAAAAAAAFAAAAAAAAAAEAAAAAAAAA...aRr+lRvp7cvjCA== (20972504 chars)",
+        "user_id": "u01-tpfdtd"
+      },
+      "status": 201,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAB4WgW8dwQAAA== (3495740 chars)",
+        "user_id": "u01-tpfdtd"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "201",
+          "actual": "201",
+          "ok": true
+        },
+        {
+          "label": "saldo di respons Activate",
+          "expected": "0",
+          "raw_decrypted": "9.460760910931363e-11",
+          "abs_error": "9.460761e-11",
+          "rel_error": "tidak terdefinisi (y=0)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "CheckBalance u01-tpfdtd",
+      "method": "GET",
+      "path": "/api/v1/users/u01-tpfdtd/balance",
+      "status": 200,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAB4WgW8dwQAAA== (3495740 chars)",
+        "user_id": "u01-tpfdtd"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "saldo CheckBalance",
+          "expected": "0",
+          "raw_decrypted": "9.460760910931363e-11",
+          "abs_error": "9.460761e-11",
+          "rel_error": "tidak terdefinisi (y=0)",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}
