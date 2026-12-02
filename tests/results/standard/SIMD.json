@@ -1,0 +1,337 @@
+{
+  "id": "SIMD",
+  "scenario": "Bonus SIMD: 2 dan 8 tagihan dengan diskon berbeda per slot dalam satu ciphertext (8 slot, sisa slot diisi 0), lalu batch 9 item",
+  "expectation": "Slot ke-i berisi tagihan item ke-i sesuai acuan, slot padding mendekati 0, batch melebihi 8 item ditolak 400",
+  "profile": "standard",
+  "tolerance": "uang: abs(hasil - acuan) <= 0.05; ID/kuantitas: abs(hasil - round(hasil)) <= 0.1",
+  "result": "PASS",
+  "steps": [
+    {
+      "action": "Activate simd-tpff3j",
+      "method": "POST",
+      "path": "/api/v1/users",
+      "request": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABVOGuoaxsAAA== (3495740 chars)",
+        "parameters": "eyJMb2dOIjoxNSwiTG9nTnRoUm9vdCI6...bHRTY2FsZSI6NDV9 (380 chars)",
+        "profile": "standard",
+        "public_key": "AgAAAAAAAAAFAAAAAAAAAACAAAAAAAAA...LBcQtzIwvqlDCg== (4194488 chars)",
+        "relinearization_key": "AAAAAAAAAAAFAAAAAAAAAAEAAAAAAAAA...GA2GjRK0sMGPBg== (20972504 chars)",
+        "user_id": "simd-tpff3j"
+      },
+      "status": 201,
+      "response": {
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABVOGuoaxsAAA== (3495740 chars)",
+        "user_id": "simd-tpff3j"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "201",
+          "actual": "201",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Batch 2 item",
+      "method": "POST",
+      "path": "/api/v1/users/simd-tpff3j/quotes/batch",
+      "request": {
+        "items": [
+          {
+            "discount_id": "DEMO10-500",
+            "product_id": "demo-12500"
+          },
+          {
+            "discount_id": "HEMAT10",
+            "product_id": "coffee-250g"
+          }
+        ],
+        "quantities_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AADawWgB3wsAAA== (3495740 chars)"
+      },
+      "status": 200,
+      "response": {
+        "count": 2,
+        "total_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AACczhRl4hkAAA== (2097596 chars)"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "count",
+          "expected": "2",
+          "actual": "2",
+          "ok": true
+        },
+        {
+          "label": "slot 0 demo-12500 q=2 DEMO10-500",
+          "expected": "22000",
+          "raw_decrypted": "21999.99999826177",
+          "abs_error": "1.738230e-06",
+          "rel_error": "7.901045e-11",
+          "ok": true
+        },
+        {
+          "label": "slot 1 coffee-250g q=1 HEMAT10",
+          "expected": "61200",
+          "raw_decrypted": "61200.00000368769",
+          "abs_error": "3.687688e-06",
+          "rel_error": "6.025634e-11",
+          "ok": true
+        },
+        {
+          "label": "slot 2 padding",
+          "expected": "0",
+          "raw_decrypted": "5.1344825143497574e-11",
+          "abs_error": "5.134483e-11",
+          "rel_error": "tidak terdefinisi (y=0)",
+          "ok": true
+        },
+        {
+          "label": "slot 3 padding",
+          "expected": "0",
+          "raw_decrypted": "-1.2886626359681444e-11",
+          "abs_error": "1.288663e-11",
+          "rel_error": "tidak terdefinisi (y=0)",
+          "ok": true
+        },
+        {
+          "label": "slot 4 padding",
+          "expected": "0",
+          "raw_decrypted": "8.75769186597959e-11",
+          "abs_error": "8.757692e-11",
+          "rel_error": "tidak terdefinisi (y=0)",
+          "ok": true
+        },
+        {
+          "label": "slot 5 padding",
+          "expected": "0",
+          "raw_decrypted": "-2.73527078883782e-11",
+          "abs_error": "2.735271e-11",
+          "rel_error": "tidak terdefinisi (y=0)",
+          "ok": true
+        },
+        {
+          "label": "slot 6 padding",
+          "expected": "0",
+          "raw_decrypted": "-6.528879952408371e-11",
+          "abs_error": "6.528880e-11",
+          "rel_error": "tidak terdefinisi (y=0)",
+          "ok": true
+        },
+        {
+          "label": "slot 7 padding",
+          "expected": "0",
+          "raw_decrypted": "1.4747524383240603e-10",
+          "abs_error": "1.474752e-10",
+          "rel_error": "tidak terdefinisi (y=0)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Batch 8 item",
+      "method": "POST",
+      "path": "/api/v1/users/simd-tpff3j/quotes/batch",
+      "request": {
+        "items": [
+          {
+            "discount_id": "DEMO10-500",
+            "product_id": "demo-12500"
+          },
+          {
+            "discount_id": "HEMAT10",
+            "product_id": "coffee-250g"
+          },
+          {
+            "discount_id": "POTONGAN3000",
+            "product_id": "mug-ceramic"
+          },
+          {
+            "discount_id": "HEMAT15-3000",
+            "product_id": "keyboard-mech"
+          },
+          {
+            "product_id": "headphones"
+          },
+          {
+            "discount_id": "HEMAT20",
+            "product_id": "mouse-wireless"
+          },
+          {
+            "discount_id": "FLASH25",
+            "product_id": "notebook-a5"
+          },
+          {
+            "discount_id": "POTONGAN1000",
+            "product_id": "usb-cable"
+          }
+        ],
+        "quantities_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABEAwLRvRsAAA== (3495740 chars)"
+      },
+      "status": 200,
+      "response": {
+        "count": 8,
+        "total_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAjO1k3Yw8AAA== (2097596 chars)"
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "count",
+          "expected": "8",
+          "actual": "8",
+          "ok": true
+        },
+        {
+          "label": "slot 0 demo-12500 q=2 DEMO10-500",
+          "expected": "22000",
+          "raw_decrypted": "21999.999999209198",
+          "abs_error": "7.908020e-07",
+          "rel_error": "3.594555e-11",
+          "ok": true
+        },
+        {
+          "label": "slot 1 coffee-250g q=1 HEMAT10",
+          "expected": "61200",
+          "raw_decrypted": "61200.0000112982",
+          "abs_error": "1.129820e-05",
+          "rel_error": "1.846111e-10",
+          "ok": true
+        },
+        {
+          "label": "slot 2 mug-ceramic q=3 POTONGAN3000",
+          "expected": "147000",
+          "raw_decrypted": "147000.00002145086",
+          "abs_error": "2.145086e-05",
+          "rel_error": "1.459242e-10",
+          "ok": true
+        },
+        {
+          "label": "slot 3 keyboard-mech q=1 HEMAT15-3000",
+          "expected": "273250",
+          "raw_decrypted": "273249.9999654549",
+          "abs_error": "3.454508e-05",
+          "rel_error": "1.264230e-10",
+          "ok": true
+        },
+        {
+          "label": "slot 4 headphones q=1 ",
+          "expected": "450000",
+          "raw_decrypted": "449999.99992171593",
+          "abs_error": "7.828407e-05",
+          "rel_error": "1.739646e-10",
+          "ok": true
+        },
+        {
+          "label": "slot 5 mouse-wireless q=2 HEMAT20",
+          "expected": "240000",
+          "raw_decrypted": "239999.99999861507",
+          "abs_error": "1.384935e-06",
+          "rel_error": "5.770562e-12",
+          "ok": true
+        },
+        {
+          "label": "slot 6 notebook-a5 q=4 FLASH25",
+          "expected": "54000",
+          "raw_decrypted": "54000.00001192614",
+          "abs_error": "1.192614e-05",
+          "rel_error": "2.208544e-10",
+          "ok": true
+        },
+        {
+          "label": "slot 7 usb-cable q=3 POTONGAN1000",
+          "expected": "104000",
+          "raw_decrypted": "103999.99999862125",
+          "abs_error": "1.378750e-06",
+          "rel_error": "1.325721e-11",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Batch 9 item",
+      "method": "POST",
+      "path": "/api/v1/users/simd-tpff3j/quotes/batch",
+      "request": {
+        "items": [
+          {
+            "discount_id": "DEMO10-500",
+            "product_id": "demo-12500"
+          },
+          {
+            "discount_id": "HEMAT10",
+            "product_id": "coffee-250g"
+          },
+          {
+            "discount_id": "POTONGAN3000",
+            "product_id": "mug-ceramic"
+          },
+          {
+            "discount_id": "HEMAT15-3000",
+            "product_id": "keyboard-mech"
+          },
+          {
+            "product_id": "headphones"
+          },
+          {
+            "discount_id": "HEMAT20",
+            "product_id": "mouse-wireless"
+          },
+          {
+            "discount_id": "FLASH25",
+            "product_id": "notebook-a5"
+          },
+          {
+            "discount_id": "POTONGAN1000",
+            "product_id": "usb-cable"
+          },
+          {
+            "product_id": "pen-gel"
+          }
+        ],
+        "quantities_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AACizurbXwcAAA== (3495740 chars)"
+      },
+      "status": 400,
+      "response": {
+        "error": {
+          "code": "invalid_request",
+          "message": "items must contain one to eight entries"
+        }
+      },
+      "checks": [
+        {
+          "label": "HTTP status",
+          "expected": "400",
+          "actual": "400",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "action": "Batch tidak mengubah saldo dan riwayat",
+      "checks": [
+        {
+          "label": "ciphertext saldo tidak berubah",
+          "expected": "identik",
+          "actual": "true",
+          "ok": true
+        },
+        {
+          "label": "jumlah riwayat tidak berubah",
+          "expected": "0",
+          "actual": "0",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

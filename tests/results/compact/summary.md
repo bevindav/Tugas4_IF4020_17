@@ -1,6 +1,6 @@
 # Hasil pengujian (profil compact)
 
-- Waktu: 2026-12-02T23:13:13+07:00
+- Waktu: 2026-12-02T23:28:29+07:00
 - Runtime: go1.27.4 darwin/amd64, 8 CPU
 - Library: Lattigo v5.0.7
 - Toleransi: uang: abs(hasil - acuan) <= 0.05; ID/kuantitas: abs(hasil - round(hasil)) <= 0.1
@@ -18,3 +18,4 @@
 | U08 | JSON/tipe salah, Base64 invalid, biner gagal load, ciphertext termodifikasi yang masih valid | Input tidak valid menghasilkan 400 tanpa mengubah data; ciphertext termodifikasi yang formatnya valid diterima karena CKKS tidak mengautentikasi ciphertext | PASS | [U08.json](U08.json) |
 | U09 | Relinearization key dari pasangan kunci lain | Library menolak atau hasil dekripsi salah (bisa tanpa error) | PASS | [U09.json](U09.json) |
 | U10 | CheckBalance/Topup/Transact/GetTransact untuk akun belum aktif | 404 Not Found (sesuai dokumentasi API) | PASS | [U10.json](U10.json) |
+| SIMD | Bonus SIMD: 2 dan 8 tagihan dengan diskon berbeda per slot dalam satu ciphertext (8 slot, sisa slot diisi 0), lalu batch 9 item | Slot ke-i berisi tagihan item ke-i sesuai acuan, slot padding mendekati 0, batch melebihi 8 item ditolak 400 | PASS | [SIMD.json](SIMD.json) |

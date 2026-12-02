@@ -7,9 +7,9 @@
   "result": "PASS",
   "steps": [
     {
-      "action": "CheckBalance u10-ghost-tpfed9",
+      "action": "CheckBalance u10-ghost-tpff2p",
       "method": "GET",
-      "path": "/api/v1/users/u10-ghost-tpfed9/balance",
+      "path": "/api/v1/users/u10-ghost-tpff2p/balance",
       "status": 404,
       "response": {
         "error": {
@@ -29,9 +29,9 @@
     {
       "action": "Topup 1000",
       "method": "POST",
-      "path": "/api/v1/users/u10-ghost-tpfed9/topups",
+      "path": "/api/v1/users/u10-ghost-tpff2p/topups",
       "request": {
-        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...DQAAvqqT+sMTAAA= (1748112 chars)"
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...HAAAbgJvtg0NAAA= (1748112 chars)"
       },
       "status": 404,
       "response": {
@@ -52,11 +52,11 @@
     {
       "action": "Transact demo-12500 q=1 diskon=\"\"",
       "method": "POST",
-      "path": "/api/v1/users/u10-ghost-tpfed9/transactions",
+      "path": "/api/v1/users/u10-ghost-tpff2p/transactions",
       "request": {
-        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AwAA3FE/VLULAAA= (1748112 chars)",
+        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAALn4wnbMEAAA= (1748112 chars)",
         "product_id": "demo-12500",
-        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...CQAAQNYb0fILAAA= (1748112 chars)"
+        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...FAAApNKj/NcMAAA= (1748112 chars)"
       },
       "status": 404,
       "response": {
@@ -75,9 +75,9 @@
       ]
     },
     {
-      "action": "GetTransact u10-ghost-tpfed9",
+      "action": "GetTransact u10-ghost-tpff2p",
       "method": "GET",
-      "path": "/api/v1/users/u10-ghost-tpfed9/transactions",
+      "path": "/api/v1/users/u10-ghost-tpff2p/transactions",
       "status": 404,
       "response": {
         "error": {
@@ -95,9 +95,9 @@
       ]
     },
     {
-      "action": "CheckBalance u10-ghost-tpfed9",
+      "action": "CheckBalance u10-ghost-tpff2p",
       "method": "GET",
-      "path": "/api/v1/users/u10-ghost-tpfed9/balance",
+      "path": "/api/v1/users/u10-ghost-tpff2p/balance",
       "status": 404,
       "response": {
         "error": {

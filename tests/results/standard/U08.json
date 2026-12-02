@@ -7,21 +7,21 @@
   "result": "PASS",
   "steps": [
     {
-      "action": "Activate u08-tpfee5",
+      "action": "Activate u08-tpff3j",
       "method": "POST",
       "path": "/api/v1/users",
       "request": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AACQlSTqRQUAAA== (3495740 chars)",
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAgLT9CyQsAAA== (3495740 chars)",
         "parameters": "eyJMb2dOIjoxNSwiTG9nTnRoUm9vdCI6...bHRTY2FsZSI6NDV9 (380 chars)",
         "profile": "standard",
-        "public_key": "AgAAAAAAAAAFAAAAAAAAAACAAAAAAAAA...rwjvAFGTwnEDGQ== (4194488 chars)",
-        "relinearization_key": "AAAAAAAAAAAFAAAAAAAAAAEAAAAAAAAA...JQCYlGPM3PhxBg== (20972504 chars)",
-        "user_id": "u08-tpfee5"
+        "public_key": "AgAAAAAAAAAFAAAAAAAAAACAAAAAAAAA...2wLYxVi/Nh2mDg== (4194488 chars)",
+        "relinearization_key": "AAAAAAAAAAAFAAAAAAAAAAEAAAAAAAAA...Ux4VclUTRvX0AA== (20972504 chars)",
+        "user_id": "u08-tpff3j"
       },
       "status": 201,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AACQlSTqRQUAAA== (3495740 chars)",
-        "user_id": "u08-tpfee5"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAgLT9CyQsAAA== (3495740 chars)",
+        "user_id": "u08-tpff3j"
       },
       "checks": [
         {
@@ -35,14 +35,14 @@
     {
       "action": "Topup 50000",
       "method": "POST",
-      "path": "/api/v1/users/u08-tpfee5/topups",
+      "path": "/api/v1/users/u08-tpff3j/topups",
       "request": {
-        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AACfG6qOrxIAAA== (3495740 chars)"
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAD0776wQRQAAA== (3495740 chars)"
       },
       "status": 200,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAvsc549RcAAA== (3495740 chars)",
-        "user_id": "u08-tpfee5"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAATHS/zCgAAAA== (3495740 chars)",
+        "user_id": "u08-tpff3j"
       },
       "checks": [
         {
@@ -56,18 +56,18 @@
     {
       "action": "Transact demo-12500 q=2 diskon=\"DEMO10-500\"",
       "method": "POST",
-      "path": "/api/v1/users/u08-tpfee5/transactions",
+      "path": "/api/v1/users/u08-tpff3j/transactions",
       "request": {
         "discount_id": "DEMO10-500",
-        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABrvtZqfxIAAA== (3495740 chars)",
+        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAnYigqRAQAAA== (3495740 chars)",
         "product_id": "demo-12500",
-        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AACuFP5YehwAAA== (3495740 chars)"
+        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AADvUhn3jBwAAA== (3495740 chars)"
       },
       "status": 201,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AADV+0LF8wsAAA== (2097596 chars)",
-        "total_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AACCI2CYzhcAAA== (2097596 chars)",
-        "transaction_id": "398ee99f-0cc7-4f9a-ae60-1556ff35f566"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAOAGMcFxsAAA== (2097596 chars)",
+        "total_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AACfUoeOOh8AAA== (2097596 chars)",
+        "transaction_id": "4e8a1767-062e-4559-b02e-d377912d3a76"
       },
       "checks": [
         {
@@ -81,7 +81,7 @@
     {
       "action": "Topup: body kosong",
       "method": "POST",
-      "path": "/api/v1/users/u08-tpfee5/topups",
+      "path": "/api/v1/users/u08-tpff3j/topups",
       "status": 400,
       "response": {
         "error": {
@@ -113,7 +113,7 @@
     {
       "action": "Topup: JSON rusak",
       "method": "POST",
-      "path": "/api/v1/users/u08-tpfee5/topups",
+      "path": "/api/v1/users/u08-tpff3j/topups",
       "request": "{\"amount_ciphertext\":",
       "status": 400,
       "response": {
@@ -146,7 +146,7 @@
     {
       "action": "Topup: tipe salah (angka, bukan string)",
       "method": "POST",
-      "path": "/api/v1/users/u08-tpfee5/topups",
+      "path": "/api/v1/users/u08-tpff3j/topups",
       "request": {
         "amount_ciphertext": 12345
       },
@@ -181,10 +181,10 @@
     {
       "action": "Topup: field tidak dikenal",
       "method": "POST",
-      "path": "/api/v1/users/u08-tpfee5/topups",
+      "path": "/api/v1/users/u08-tpff3j/topups",
       "request": {
         "amount": 1000,
-        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAApPifPDhMAAA== (3495740 chars)"
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AADKrBMhVgIAAA== (3495740 chars)"
       },
       "status": 400,
       "response": {
@@ -217,7 +217,7 @@
     {
       "action": "Topup: Base64 invalid",
       "method": "POST",
-      "path": "/api/v1/users/u08-tpfee5/topups",
+      "path": "/api/v1/users/u08-tpff3j/topups",
       "request": {
         "amount_ciphertext": "@@bukan-base64@@"
       },
@@ -252,9 +252,9 @@
     {
       "action": "Topup: Base64 URL-safe (bukan standar RFC 4648)",
       "method": "POST",
-      "path": "/api/v1/users/u08-tpfee5/topups",
+      "path": "/api/v1/users/u08-tpff3j/topups",
       "request": {
-        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...YbAAApPifPDhMAAA (3495738 chars)"
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...cYAADKrBMhVgIAAA (3495738 chars)"
       },
       "status": 400,
       "response": {
@@ -287,7 +287,7 @@
     {
       "action": "Topup: biner bukan ciphertext",
       "method": "POST",
-      "path": "/api/v1/users/u08-tpfee5/topups",
+      "path": "/api/v1/users/u08-tpff3j/topups",
       "request": {
         "amount_ciphertext": "YnVrYW4gY2lwaGVydGV4dCBsYXR0aWdv"
       },
@@ -322,9 +322,9 @@
     {
       "action": "Topup: ciphertext terpotong",
       "method": "POST",
-      "path": "/api/v1/users/u08-tpfee5/topups",
+      "path": "/api/v1/users/u08-tpff3j/topups",
       "request": {
-        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AACISXrMshYAALzZ (1747868 chars)"
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AACENbGkFwIAAOdl (1747868 chars)"
       },
       "status": 400,
       "response": {
@@ -357,9 +357,9 @@
     {
       "action": "Topup: ciphertext dari profil compact",
       "method": "POST",
-      "path": "/api/v1/users/u08-tpfee5/topups",
+      "path": "/api/v1/users/u08-tpff3j/topups",
       "request": {
-        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...HwAAk2euaqIcAAA= (1748112 chars)"
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...EwAAiyISfPsCAAA= (1748112 chars)"
       },
       "status": 400,
       "response": {
@@ -392,9 +392,9 @@
     {
       "action": "Transact: kuantitas bertipe angka",
       "method": "POST",
-      "path": "/api/v1/users/u08-tpfee5/transactions",
+      "path": "/api/v1/users/u08-tpff3j/transactions",
       "request": {
-        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABKUHn+qBQAAA== (3495740 chars)",
+        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABjKCt/RxUAAA== (3495740 chars)",
         "product_id": "demo-12500",
         "quantity_ciphertext": 2
       },
@@ -429,11 +429,11 @@
     {
       "action": "Transact: metadata Base64 invalid",
       "method": "POST",
-      "path": "/api/v1/users/u08-tpfee5/transactions",
+      "path": "/api/v1/users/u08-tpff3j/transactions",
       "request": {
         "metadata_ciphertext": "!!",
         "product_id": "demo-12500",
-        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAApPifPDhMAAA== (3495740 chars)"
+        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AADKrBMhVgIAAA== (3495740 chars)"
       },
       "status": 400,
       "response": {
@@ -466,11 +466,11 @@
     {
       "action": "Transact: product_id kosong",
       "method": "POST",
-      "path": "/api/v1/users/u08-tpfee5/transactions",
+      "path": "/api/v1/users/u08-tpff3j/transactions",
       "request": {
-        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABKUHn+qBQAAA== (3495740 chars)",
+        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABjKCt/RxUAAA== (3495740 chars)",
         "product_id": "",
-        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAApPifPDhMAAA== (3495740 chars)"
+        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AADKrBMhVgIAAA== (3495740 chars)"
       },
       "status": 400,
       "response": {
@@ -503,9 +503,9 @@
     {
       "action": "Transact: kuantitas biner rusak",
       "method": "POST",
-      "path": "/api/v1/users/u08-tpfee5/transactions",
+      "path": "/api/v1/users/u08-tpff3j/transactions",
       "request": {
-        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABKUHn+qBQAAA== (3495740 chars)",
+        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABjKCt/RxUAAA== (3495740 chars)",
         "product_id": "demo-12500",
         "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsiU2NhbGUiOnsiVmFsdWUiOiIweDEuMDAwMDAwMDAwMDAwMDAwMDAwMA=="
       },
@@ -542,12 +542,12 @@
       "method": "POST",
       "path": "/api/v1/users",
       "request": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AACFYvHF/xEAAA== (3495740 chars)",
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAD/WixAUg8AAA== (3495740 chars)",
         "parameters": "eyJMb2dOIjoxNSwiTG9nTnRoUm9vdCI6...bHRTY2FsZSI6NDV9 (380 chars)",
         "profile": "standard",
         "public_key": "YnVrYW4gcHVibGljIGtleQ==",
-        "relinearization_key": "AAAAAAAAAAAFAAAAAAAAAAEAAAAAAAAA...Exs8IG1pPAq6CQ== (20972504 chars)",
-        "user_id": "u08-badkey-tpfee5"
+        "relinearization_key": "AAAAAAAAAAAFAAAAAAAAAAEAAAAAAAAA...5RBygQOFnH1NCQ== (20972504 chars)",
+        "user_id": "u08-badkey-tpff3j"
       },
       "status": 400,
       "response": {
@@ -574,14 +574,14 @@
     {
       "action": "Topup: ciphertext diganti Enc_pk(1000000) oleh pihak lain (pk publik)",
       "method": "POST",
-      "path": "/api/v1/users/u08-tpfee5/topups",
+      "path": "/api/v1/users/u08-tpff3j/topups",
       "request": {
-        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABCDML6JB8AAA== (3495740 chars)"
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABjLJN5hBUAAA== (3495740 chars)"
       },
       "status": 200,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAA5xHDRTQcAAA== (2097596 chars)",
-        "user_id": "u08-tpfee5"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAA5EPVz9gEAAA== (2097596 chars)",
+        "user_id": "u08-tpff3j"
       },
       "note": "Format valid sehingga server menerima; server tidak bisa membedakan ciphertext asli dan pengganti",
       "checks": [
@@ -594,9 +594,9 @@
         {
           "label": "saldo setelah substitusi",
           "expected": "1028000",
-          "raw_decrypted": "1.0279999999984782e+06",
-          "abs_error": "1.521781e-06",
-          "rel_error": "1.480332e-12",
+          "raw_decrypted": "1.0279999999983031e+06",
+          "abs_error": "1.696870e-06",
+          "rel_error": "1.650651e-12",
           "ok": true
         }
       ]
@@ -604,14 +604,14 @@
     {
       "action": "Topup: Enc(1000) dengan satu bit koefisien diubah",
       "method": "POST",
-      "path": "/api/v1/users/u08-tpfee5/topups",
+      "path": "/api/v1/users/u08-tpff3j/topups",
       "request": {
-        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAApPifPDhMAAA== (3495740 chars)"
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AADKrBMhVgIAAA== (3495740 chars)"
       },
       "status": 200,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AABReVeSLB8AAA== (2097596 chars)",
-        "user_id": "u08-tpfee5"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAn5Lh1Eh8AAA== (2097596 chars)",
+        "user_id": "u08-tpff3j"
       },
       "note": "Ciphertext termodifikasi tetap lolos validasi format; perubahan hanya terlihat setelah klien mendekripsi",
       "checks": [

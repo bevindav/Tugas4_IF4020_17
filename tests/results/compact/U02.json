@@ -7,21 +7,21 @@
   "result": "PASS",
   "steps": [
     {
-      "action": "Activate u02-tpfed9",
+      "action": "Activate u02-tpff2p",
       "method": "POST",
       "path": "/api/v1/users",
       "request": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AgAA/CRt0TcdAAA= (1748112 chars)",
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...EAAA9okQ3toDAAA= (1748112 chars)",
         "parameters": "eyJMb2dOIjoxNCwiTG9nTnRoUm9vdCI6...bHRTY2FsZSI6NDV9 (380 chars)",
         "profile": "compact",
-        "public_key": "AgAAAAAAAAAFAAAAAAAAAABAAAAAAAAA...Vg5tjzArmt5EHg== (2097336 chars)",
-        "relinearization_key": "AAAAAAAAAAAFAAAAAAAAAAEAAAAAAAAA...Lwlw2/+7s4UVDw== (10486744 chars)",
-        "user_id": "u02-tpfed9"
+        "public_key": "AgAAAAAAAAAFAAAAAAAAAABAAAAAAAAA...TwMAdThNRzRTFg== (2097336 chars)",
+        "relinearization_key": "AAAAAAAAAAAFAAAAAAAAAAEAAAAAAAAA...axWpcC5p5m/IHw== (10486744 chars)",
+        "user_id": "u02-tpff2p"
       },
       "status": 201,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AgAA/CRt0TcdAAA= (1748112 chars)",
-        "user_id": "u02-tpfed9"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...EAAA9okQ3toDAAA= (1748112 chars)",
+        "user_id": "u02-tpff2p"
       },
       "checks": [
         {
@@ -35,14 +35,14 @@
     {
       "action": "Topup 100000",
       "method": "POST",
-      "path": "/api/v1/users/u02-tpfed9/topups",
+      "path": "/api/v1/users/u02-tpff2p/topups",
       "request": {
-        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...BAAAeDF8rDYPAAA= (1748112 chars)"
+        "amount_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...BwAAt3QlBa4WAAA= (1748112 chars)"
       },
       "status": 200,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...BgAAc9b3fW4MAAA= (1748112 chars)",
-        "user_id": "u02-tpfed9"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...GAAArf4144gaAAA= (1748112 chars)",
+        "user_id": "u02-tpff2p"
       },
       "checks": [
         {
@@ -56,18 +56,18 @@
     {
       "action": "Transact demo-12500 q=2 diskon=\"DEMO10-500\"",
       "method": "POST",
-      "path": "/api/v1/users/u02-tpfed9/transactions",
+      "path": "/api/v1/users/u02-tpff2p/transactions",
       "request": {
         "discount_id": "DEMO10-500",
-        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AgAADGRW5i8EAAA= (1748112 chars)",
+        "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...BwAAWoWh614NAAA= (1748112 chars)",
         "product_id": "demo-12500",
-        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...CwAAZjKJPW0KAAA= (1748112 chars)"
+        "quantity_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...DgAAeZVQj6UFAAA= (1748112 chars)"
       },
       "status": 201,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAC+N8/UwBEAAA== (1049020 chars)",
-        "total_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAC48Es+7B4AAA== (1049020 chars)",
-        "transaction_id": "91e7d08a-1b5d-43f6-bb53-dcaf45ea8dda"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAD5tbWuSAoAAA== (1049020 chars)",
+        "total_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAjfP1lKxkAAA== (1049020 chars)",
+        "transaction_id": "21624a06-9e37-47c4-9c18-1589feb96dc2"
       },
       "checks": [
         {
@@ -79,18 +79,18 @@
       ]
     },
     {
-      "action": "CheckBalance u02-tpfed9",
+      "action": "CheckBalance u02-tpff2p",
       "method": "GET",
-      "path": "/api/v1/users/u02-tpfed9/balance",
+      "path": "/api/v1/users/u02-tpff2p/balance",
       "status": 200,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAC+N8/UwBEAAA== (1049020 chars)",
-        "user_id": "u02-tpfed9"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAD5tbWuSAoAAA== (1049020 chars)",
+        "user_id": "u02-tpff2p"
       }
     },
     {
       "action": "Ekspor kunci",
-      "note": "ExportZip: params.bin, secret.key, public.key, relin.key, account.json, idmap.json (9582680 byte)"
+      "note": "ExportZip: params.bin, secret.key, public.key, relin.key, account.json, idmap.json (9624526 byte)"
     },
     {
       "action": "Restart",
@@ -108,13 +108,13 @@
       ]
     },
     {
-      "action": "CheckBalance u02-tpfed9",
+      "action": "CheckBalance u02-tpff2p",
       "method": "GET",
-      "path": "/api/v1/users/u02-tpfed9/balance",
+      "path": "/api/v1/users/u02-tpff2p/balance",
       "status": 200,
       "response": {
-        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAC+N8/UwBEAAA== (1049020 chars)",
-        "user_id": "u02-tpfed9"
+        "balance_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAD5tbWuSAoAAA== (1049020 chars)",
+        "user_id": "u02-tpff2p"
       },
       "checks": [
         {
@@ -132,28 +132,28 @@
         {
           "label": "saldo setelah restart",
           "expected": "78000",
-          "raw_decrypted": "77999.9999962722",
-          "abs_error": "3.727793e-06",
-          "rel_error": "4.779222e-11",
+          "raw_decrypted": "77999.99999939426",
+          "abs_error": "6.057380e-07",
+          "rel_error": "7.765872e-12",
           "ok": true
         }
       ]
     },
     {
-      "action": "GetTransact u02-tpfed9",
+      "action": "GetTransact u02-tpff2p",
       "method": "GET",
-      "path": "/api/v1/users/u02-tpfed9/transactions",
+      "path": "/api/v1/users/u02-tpff2p/transactions",
       "status": 200,
       "response": {
         "transactions": [
           {
-            "created_at": "2026-12-02T16:12:55.550382Z",
-            "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AgAADGRW5i8EAAA= (1748112 chars)",
-            "total_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAC48Es+7B4AAA== (1049020 chars)",
-            "transaction_id": "91e7d08a-1b5d-43f6-bb53-dcaf45ea8dda"
+            "created_at": "2026-12-02T16:28:10.4771Z",
+            "metadata_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...BwAAWoWh614NAAA= (1748112 chars)",
+            "total_ciphertext": "AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...AAAjfP1lKxkAAA== (1049020 chars)",
+            "transaction_id": "21624a06-9e37-47c4-9c18-1589feb96dc2"
           }
         ],
-        "user_id": "u02-tpfed9"
+        "user_id": "u02-tpff2p"
       },
       "checks": [
         {
@@ -169,38 +169,38 @@
           "ok": true
         },
         {
-          "label": "tagihan 91e7d08a-1b5d-43f6-bb53-dcaf45ea8dda",
+          "label": "tagihan 21624a06-9e37-47c4-9c18-1589feb96dc2",
           "expected": "22000",
-          "raw_decrypted": "22000.000003727993",
-          "abs_error": "3.727993e-06",
-          "rel_error": "1.694542e-10",
+          "raw_decrypted": "22000.00000060578",
+          "abs_error": "6.057817e-07",
+          "rel_error": "2.753553e-11",
           "ok": true
         },
         {
-          "label": "91e7d08a-1b5d-43f6-bb53-dcaf45ea8dda product_id",
+          "label": "21624a06-9e37-47c4-9c18-1589feb96dc2 product_id",
           "expected": "demo-12500",
           "actual": "demo-12500",
-          "raw_decrypted": "12.000000000042817",
-          "abs_error": "4.281731e-11",
-          "rel_error": "3.568109e-12",
+          "raw_decrypted": "12.000000000094722",
+          "abs_error": "9.472245e-11",
+          "rel_error": "7.893538e-12",
           "ok": true
         },
         {
-          "label": "91e7d08a-1b5d-43f6-bb53-dcaf45ea8dda kuantitas",
+          "label": "21624a06-9e37-47c4-9c18-1589feb96dc2 kuantitas",
           "expected": "2",
           "actual": "2",
-          "raw_decrypted": "1.9999999997893434",
-          "abs_error": "2.106566e-10",
-          "rel_error": "1.053283e-10",
+          "raw_decrypted": "2.0000000000009726",
+          "abs_error": "9.725554e-13",
+          "rel_error": "4.862777e-13",
           "ok": true
         },
         {
-          "label": "91e7d08a-1b5d-43f6-bb53-dcaf45ea8dda discount_id",
+          "label": "21624a06-9e37-47c4-9c18-1589feb96dc2 discount_id",
           "expected": "DEMO10-500",
           "actual": "DEMO10-500",
-          "raw_decrypted": "1.0000000000043858",
-          "abs_error": "4.385825e-12",
-          "rel_error": "4.385825e-12",
+          "raw_decrypted": "1.0000000000197482",
+          "abs_error": "1.974820e-11",
+          "rel_error": "1.974820e-11",
           "ok": true
         }
       ]
