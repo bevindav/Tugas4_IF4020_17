@@ -1,0 +1,597 @@
+openapi: 3.0.3
+info:
+  title: API Toko Daring CKKS
+  version: "1.0.0"
+  description: |
+    REST API server toko daring Tugas 4 IF4020. Semua nilai sensitif (saldo, nominal topup, kuantitas, tagihan, dan metadata transaksi) dikirim dan disimpan sebagai ciphertext CKKS. Server menghitung tagihan dan memperbarui saldo langsung pada ciphertext dan tidak pernah memegang secret key.
+
+    ## Format umum
+
+    - Semua request dan respons memakai JSON dengan header `Content-Type: application/json`.
+    - Field yang tidak dikenal ditolak dengan `400`. Ukuran body maksimum 64 MiB.
+    - Objek kriptografi (parameter, public key, relinearization key, ciphertext) dikirim sebagai hasil `MarshalBinary` Lattigo v5.0.7 yang di-encode Base64 standar (RFC 4648, alfabet `+/` dengan padding `=`). Base64 URL-safe ditolak.
+    - Satu ciphertext baru berukuran sekitar 1,3 MB biner atau 1,7 MB Base64 untuk profil `compact`, dan sekitar 2,6 MB atau 3,5 MB untuk profil `standard`.
+
+    ## Syarat ciphertext yang diterima server
+
+    - Hasil enkripsi dengan public key akun dan parameter profil akun (N sama).
+    - Derajat 1 (sudah direlinearisasi), level antara 2 dan level maksimum profil (4).
+    - Scale sama dengan scale default 2^45 (toleransi relatif 2^-20) dan memakai encoding slot (batched).
+
+    Server hanya bisa memeriksa format dan parameter. Server tidak bisa membuktikan bahwa ciphertext dibuat oleh pemilik akun atau berisi nilai yang benar, karena CKKS tidak mengautentikasi ciphertext.
+
+    ## Membuat ciphertext di klien (Go)
+
+    ```go
+    params, _ := hefloat.NewParametersFromLiteral(literal) // atau UnmarshalBinary dari GET /profiles
+    sk, pk := rlwe.NewKeyGenerator(params).GenKeyPairNew()
+    rlk := rlwe.NewKeyGenerator(params).GenRelinearizationKeyNew(sk)
+
+    pt := hefloat.NewPlaintext(params, params.MaxLevel())
+    hefloat.NewEncoder(params).Encode([]float64{50000}, pt)
+    ct, _ := rlwe.NewEncryptor(params, pk).EncryptNew(pt)
+    data, _ := ct.MarshalBinary()
+    amount := base64.StdEncoding.EncodeToString(data)
+    ```
+
+    Untuk mendekripsi respons: `Base64 decode`, `rlwe.Ciphertext.UnmarshalBinary`, `rlwe.NewDecryptor(params, sk).DecryptNew`, lalu `hefloat.Encoder.Decode`. Klien bawaan repo (`go run ./cmd/client`) sudah melakukan semua langkah ini.
+
+    ## Kode status
+
+    | Status | Kapan |
+    |---|---|
+    | 200 OK | GET sukses, Topup sukses, Batch sukses |
+    | 201 Created | Activate dan Transact sukses |
+    | 400 Bad Request | JSON, tipe field, Base64, ciphertext, kunci, atau parameter tidak valid; batch di luar 1 sampai 8 item |
+    | 404 Not Found | akun belum aktif, atau produk dan diskon tidak ditemukan atau tidak aktif |
+    | 409 Conflict | `user_id` sudah diaktivasi |
+    | 500 Internal Server Error | kegagalan database atau operasi internal |
+
+    Request yang ditolak tidak mengubah saldo maupun riwayat.
+servers:
+  - url: http://localhost:8080
+    description: Server lokal (default `SERVER_ADDRESS=:8080`)
+tags:
+  - name: Publik
+    description: Data non-sensitif yang dibutuhkan klien sebelum aktivasi.
+  - name: Akun
+    description: Lima layanan utama.
+  - name: Bonus
+    description: Perhitungan banyak tagihan dalam satu ciphertext (SIMD).
+paths:
+  /api/v1/profiles:
+    get:
+      tags: [Publik]
+      summary: Daftar profil CKKS
+      description: Mengembalikan profil parameter CKKS yang didukung server. Klien memakai `parameters` dari profil yang dipilih untuk membuat kunci.
+      operationId: listProfiles
+      responses:
+        "200":
+          description: Daftar profil.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProfilesResponse"
+      x-codeSamples:
+        - lang: Shell
+          label: curl
+          source: curl http://localhost:8080/api/v1/profiles
+  /api/v1/catalog:
+    get:
+      tags: [Publik]
+      summary: Katalog produk dan diskon
+      description: Harga dasar dan aturan diskon bersifat terbuka. Server memakai nilai ini untuk mengenkripsi harga, faktor diskon, dan potongan tetap dengan public key pengguna.
+      operationId: getCatalog
+      responses:
+        "200":
+          description: Produk dan diskon.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CatalogResponse"
+        "500":
+          $ref: "#/components/responses/InternalError"
+      x-codeSamples:
+        - lang: Shell
+          label: curl
+          source: curl http://localhost:8080/api/v1/catalog
+  /api/v1/users:
+    post:
+      tags: [Akun]
+      summary: Activate
+      description: |
+        Mendaftarkan akun beserta parameter, public key, relinearization key, dan saldo awal Enc(0). Server memastikan parameter sama persis dengan profil yang disebut, dan bentuk kunci serta ciphertext cocok dengan profil tersebut.
+
+        Server tidak bisa memastikan relinearization key berasal dari pasangan kunci yang sama dengan public key. Relin key dari pasangan lain tetap diterima, tetapi hasil transaksi akan salah saat didekripsi.
+      operationId: activate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ActivateRequest"
+      responses:
+        "201":
+          description: Akun aktif. Respons berisi ciphertext saldo awal yang disimpan server.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CiphertextResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "409":
+          description: "`user_id` sudah diaktivasi."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                error: {code: account_exists, message: user_id is already active}
+        "500":
+          $ref: "#/components/responses/InternalError"
+      x-codeSamples:
+        - lang: Shell
+          label: curl
+          source: |
+            curl -X POST http://localhost:8080/api/v1/users \
+              -H "Content-Type: application/json" \
+              -d @activate.json
+  /api/v1/users/{userID}/balance:
+    get:
+      tags: [Akun]
+      summary: CheckBalance
+      description: Mengembalikan ciphertext saldo terkini. Server tidak mendekripsi saldo, klien yang mendekripsi.
+      operationId: checkBalance
+      parameters:
+        - $ref: "#/components/parameters/UserID"
+      responses:
+        "200":
+          description: Ciphertext saldo.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CiphertextResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalError"
+      x-codeSamples:
+        - lang: Shell
+          label: curl
+          source: curl http://localhost:8080/api/v1/users/user-001/balance
+  /api/v1/users/{userID}/topups:
+    post:
+      tags: [Akun]
+      summary: Topup
+      description: Menambahkan nominal terenkripsi ke saldo (penjumlahan homomorfik). Level dan scale kedua ciphertext diselaraskan dulu sebelum dijumlahkan.
+      operationId: topup
+      parameters:
+        - $ref: "#/components/parameters/UserID"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TopupRequest"
+      responses:
+        "200":
+          description: Ciphertext saldo baru.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CiphertextResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalError"
+      x-codeSamples:
+        - lang: Shell
+          label: curl
+          source: |
+            curl -X POST http://localhost:8080/api/v1/users/user-001/topups \
+              -H "Content-Type: application/json" \
+              -d '{"amount_ciphertext":"<base64 Enc(50000)>"}'
+  /api/v1/users/{userID}/transactions:
+    post:
+      tags: [Akun]
+      summary: Transact
+      description: |
+        Menghitung tagihan `t = (p x q x (1 - d)) - k` secara homomorfik, lalu `saldo baru = saldo - t`. Harga `p`, faktor `(1 - d)`, dan potongan `k` diambil dari katalog lalu dienkripsi server dengan public key pengguna. Ada dua perkalian ciphertext, masing-masing diikuti relinearization dan rescaling, sehingga `quantity_ciphertext` harus berada di level 2 atau lebih.
+
+        Server tidak memeriksa kecukupan saldo. Saldo boleh negatif dan baru terlihat setelah klien mendekripsi. Update saldo dan penambahan riwayat dilakukan dalam satu transaksi database.
+      operationId: transact
+      parameters:
+        - $ref: "#/components/parameters/UserID"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TransactRequest"
+      responses:
+        "201":
+          description: Transaksi tercatat.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TransactResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalError"
+      x-codeSamples:
+        - lang: Shell
+          label: curl
+          source: |
+            curl -X POST http://localhost:8080/api/v1/users/user-001/transactions \
+              -H "Content-Type: application/json" \
+              -d '{"product_id":"demo-12500","discount_id":"DEMO10-500","quantity_ciphertext":"<base64 Enc(2)>","metadata_ciphertext":"<base64 Enc([1,2,1])>"}'
+    get:
+      tags: [Akun]
+      summary: GetTransact
+      description: Riwayat transaksi akun, terbaru lebih dulu. Jika belum ada transaksi, `transactions` berupa array kosong.
+      operationId: getTransactions
+      parameters:
+        - $ref: "#/components/parameters/UserID"
+      responses:
+        "200":
+          description: Riwayat transaksi.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TransactionsResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalError"
+      x-codeSamples:
+        - lang: Shell
+          label: curl
+          source: curl http://localhost:8080/api/v1/users/user-001/transactions
+  /api/v1/users/{userID}/quotes/batch:
+    post:
+      tags: [Bonus]
+      summary: Batch SIMD
+      description: |
+        Menghitung 1 sampai 8 tagihan sekaligus dalam satu ciphertext tanpa mengubah saldo maupun riwayat. Klien mengemas kuantitas ke 8 slot sesuai urutan `items`, dan slot yang tidak dipakai diisi 0. Server mengemas harga, faktor diskon, dan potongan tetap ke slot yang sama, lalu menjalankan dua perkalian ciphertext seperti Transact.
+
+        Slot ke-i hasil berisi tagihan item ke-i. Slot sisanya bernilai mendekati 0. Batch lebih dari 8 item ditolak dengan 400.
+      operationId: quoteBatch
+      parameters:
+        - $ref: "#/components/parameters/UserID"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BatchQuoteRequest"
+      responses:
+        "200":
+          description: Ciphertext berisi tagihan per slot.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BatchQuoteResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalError"
+      x-codeSamples:
+        - lang: Shell
+          label: curl
+          source: |
+            curl -X POST http://localhost:8080/api/v1/users/user-001/quotes/batch \
+              -H "Content-Type: application/json" \
+              -d '{"items":[{"product_id":"demo-12500","discount_id":"DEMO10-500"},{"product_id":"coffee-250g","discount_id":"HEMAT10"}],"quantities_ciphertext":"<base64 Enc([2,1,0,0,0,0,0,0])>"}'
+components:
+  parameters:
+    UserID:
+      name: userID
+      in: path
+      required: true
+      description: ID akun. Tidak boleh kosong, paling panjang 128 karakter, dan tidak diawali atau diakhiri spasi.
+      schema:
+        type: string
+        maxLength: 128
+      example: user-001
+  responses:
+    BadRequest:
+      description: Request tidak valid. Data tidak berubah.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          examples:
+            json:
+              summary: JSON atau tipe field salah
+              value:
+                error: {code: invalid_request, message: invalid JSON}
+            base64:
+              summary: Base64 tidak valid
+              value:
+                error: {code: invalid_ciphertext, message: amount_ciphertext must be standard Base64}
+            ciphertext:
+              summary: Ciphertext tidak cocok dengan profil akun
+              value:
+                error: {code: invalid_ciphertext, message: "invalid ciphertext operation: ciphertext does not match CKKS profile"}
+    NotFound:
+      description: Akun belum aktif, atau produk dan diskon tidak ditemukan atau tidak aktif.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            error: {code: not_found, message: account not found}
+    InternalError:
+      description: Kegagalan database atau operasi internal.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            error: {code: internal_error, message: database operation failed}
+  schemas:
+    Base64Ciphertext:
+      type: string
+      format: byte
+      description: rlwe.Ciphertext Lattigo v5.0.7 hasil MarshalBinary, di-encode Base64 standar.
+      example: AXsiUGxhaW50ZXh0TWV0YURhdGEiOnsi...(1748112 karakter)
+    ProfilesResponse:
+      type: object
+      required: [library, version, profiles]
+      properties:
+        library:
+          type: string
+          example: Lattigo
+        version:
+          type: string
+          example: v5.0.7
+        profiles:
+          type: array
+          items:
+            $ref: "#/components/schemas/Profile"
+    Profile:
+      type: object
+      required: [name, parameters, log_n, log_default_scale, max_slots]
+      properties:
+        name:
+          type: string
+          enum: [compact, standard]
+        parameters:
+          type: string
+          format: byte
+          description: hefloat.Parameters hasil MarshalBinary, Base64 standar.
+        log_n:
+          type: integer
+          description: log2 dari ring degree N.
+          example: 14
+        log_default_scale:
+          type: integer
+          description: log2 dari scale default.
+          example: 45
+        max_slots:
+          type: integer
+          description: Jumlah slot per ciphertext (N/2).
+          example: 8192
+    CatalogResponse:
+      type: object
+      required: [products, discounts]
+      properties:
+        products:
+          type: array
+          items:
+            $ref: "#/components/schemas/Product"
+        discounts:
+          type: array
+          items:
+            $ref: "#/components/schemas/Discount"
+    Product:
+      type: object
+      required: [product_id, name, price, active]
+      properties:
+        product_id:
+          type: string
+          example: demo-12500
+        name:
+          type: string
+          example: Demo item
+        price:
+          type: number
+          format: double
+          description: Harga satuan dalam rupiah.
+          example: 12500
+        active:
+          type: boolean
+          example: true
+    Discount:
+      type: object
+      required: [discount_id, rate, fixed_amount, active]
+      properties:
+        discount_id:
+          type: string
+          example: DEMO10-500
+        rate:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 1
+          description: Diskon persen, 0 sampai 1.
+          example: 0.1
+        fixed_amount:
+          type: number
+          format: double
+          minimum: 0
+          description: Potongan tetap dalam rupiah.
+          example: 500
+        active:
+          type: boolean
+          example: true
+    ActivateRequest:
+      type: object
+      required: [user_id, parameters, public_key, relinearization_key, balance_ciphertext]
+      additionalProperties: false
+      properties:
+        user_id:
+          type: string
+          maxLength: 128
+          example: user-001
+        profile:
+          type: string
+          enum: [compact, standard]
+          description: Jika kosong, server memakai `CKKS_PROFILE`.
+        parameters:
+          type: string
+          format: byte
+          description: hefloat.Parameters (Base64). Harus sama persis dengan profil.
+        public_key:
+          type: string
+          format: byte
+          description: rlwe.PublicKey (Base64).
+        relinearization_key:
+          type: string
+          format: byte
+          description: rlwe.RelinearizationKey (Base64).
+        balance_ciphertext:
+          allOf:
+            - $ref: "#/components/schemas/Base64Ciphertext"
+          description: Enc(0) sebagai saldo awal.
+    CiphertextResponse:
+      type: object
+      required: [user_id, balance_ciphertext]
+      properties:
+        user_id:
+          type: string
+          example: user-001
+        balance_ciphertext:
+          allOf:
+            - $ref: "#/components/schemas/Base64Ciphertext"
+          description: Ciphertext saldo.
+    TopupRequest:
+      type: object
+      required: [amount_ciphertext]
+      additionalProperties: false
+      properties:
+        amount_ciphertext:
+          allOf:
+            - $ref: "#/components/schemas/Base64Ciphertext"
+          description: Enc(nominal topup).
+    TransactRequest:
+      type: object
+      required: [product_id, quantity_ciphertext, metadata_ciphertext]
+      additionalProperties: false
+      properties:
+        product_id:
+          type: string
+          maxLength: 128
+          example: demo-12500
+        discount_id:
+          type: string
+          maxLength: 128
+          description: Boleh dihilangkan untuk transaksi tanpa diskon.
+          example: DEMO10-500
+        quantity_ciphertext:
+          allOf:
+            - $ref: "#/components/schemas/Base64Ciphertext"
+          description: Enc(q). Level minimal 2.
+        metadata_ciphertext:
+          allOf:
+            - $ref: "#/components/schemas/Base64Ciphertext"
+          description: Enc([product_id, qty, discount_id]) dengan ID string yang dipetakan ke bilangan bulat oleh klien. Server hanya menyimpannya.
+    TransactResponse:
+      type: object
+      required: [transaction_id, total_ciphertext, balance_ciphertext]
+      properties:
+        transaction_id:
+          type: string
+          format: uuid
+          example: 0d172856-bee5-41e0-a933-815148fd8e27
+        total_ciphertext:
+          allOf:
+            - $ref: "#/components/schemas/Base64Ciphertext"
+          description: Enc(tagihan).
+        balance_ciphertext:
+          allOf:
+            - $ref: "#/components/schemas/Base64Ciphertext"
+          description: Enc(saldo baru).
+    TransactionsResponse:
+      type: object
+      required: [user_id, transactions]
+      properties:
+        user_id:
+          type: string
+          example: user-001
+        transactions:
+          type: array
+          items:
+            $ref: "#/components/schemas/Transaction"
+    Transaction:
+      type: object
+      required: [transaction_id, metadata_ciphertext, total_ciphertext, created_at]
+      properties:
+        transaction_id:
+          type: string
+          format: uuid
+        metadata_ciphertext:
+          $ref: "#/components/schemas/Base64Ciphertext"
+        total_ciphertext:
+          $ref: "#/components/schemas/Base64Ciphertext"
+        created_at:
+          type: string
+          format: date-time
+          example: "2026-11-27T12:00:00Z"
+    BatchQuoteRequest:
+      type: object
+      required: [items, quantities_ciphertext]
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          minItems: 1
+          maxItems: 8
+          items:
+            $ref: "#/components/schemas/BatchItem"
+        quantities_ciphertext:
+          allOf:
+            - $ref: "#/components/schemas/Base64Ciphertext"
+          description: Enc([q1, ..., qn, 0, ...]) dengan 8 slot, urutan sama dengan `items`.
+    BatchItem:
+      type: object
+      required: [product_id]
+      additionalProperties: false
+      properties:
+        product_id:
+          type: string
+          example: coffee-250g
+        discount_id:
+          type: string
+          example: HEMAT10
+    BatchQuoteResponse:
+      type: object
+      required: [total_ciphertext, count]
+      properties:
+        total_ciphertext:
+          allOf:
+            - $ref: "#/components/schemas/Base64Ciphertext"
+          description: Enc([t1, ..., tn, 0, ...]), tagihan per slot.
+        count:
+          type: integer
+          example: 2
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              enum: [invalid_request, invalid_parameters, invalid_public_key, invalid_relinearization_key, invalid_ciphertext, invalid_crypto_context, not_found, account_exists, internal_error]
+            message:
+              type: string
