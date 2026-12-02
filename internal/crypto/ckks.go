@@ -119,53 +119,7 @@ func EvaluateTransaction(account *Account, balanceData, quantityData, metadataDa
 		return nil, nil, fmt.Errorf("quantity ciphertext has insufficient multiplicative depth")
 	}
 	eval := hefloat.NewEvaluator(account.Parameters, rlwe.NewMemEvaluationKeySet(account.RelinKey))
-	priceCT, err := EncryptVector(account, []float64{price})
-	if err != nil {
-		return nil, nil, err
-	}
-	factorCT, err := EncryptVector(account, []float64{1 - discount})
-	if err != nil {
-		return nil, nil, err
-	}
-	fixedCT, err := EncryptVector(account, []float64{fixed})
-	if err != nil {
-		return nil, nil, err
-	}
-	priceCipher, err := ValidateCiphertext(account.Parameters, priceCT)
-	if err != nil {
-		return nil, nil, err
-	}
-	amount, err := eval.MulRelinNew(priceCipher, quantity)
-	if err != nil {
-		return nil, nil, err
-	}
-	if err = eval.Rescale(amount, amount); err != nil {
-		return nil, nil, err
-	}
-	factorCipher, err := ValidateCiphertext(account.Parameters, factorCT)
-	if err != nil {
-		return nil, nil, err
-	}
-	eval.DropLevel(factorCipher, factorCipher.Level()-amount.Level())
-	if err = matchScale(eval, factorCipher, amount.Scale); err != nil {
-		return nil, nil, err
-	}
-	amount, err = eval.MulRelinNew(amount, factorCipher)
-	if err != nil {
-		return nil, nil, err
-	}
-	if err = eval.Rescale(amount, amount); err != nil {
-		return nil, nil, err
-	}
-	fixedCipher, err := ValidateCiphertext(account.Parameters, fixedCT)
-	if err != nil {
-		return nil, nil, err
-	}
-	eval.DropLevel(fixedCipher, fixedCipher.Level()-amount.Level())
-	if err = matchScale(eval, fixedCipher, amount.Scale); err != nil {
-		return nil, nil, err
-	}
-	total, err := eval.SubNew(amount, fixedCipher)
+	total, err := evaluateBill(account, eval, quantity, []float64{price}, []float64{1 - discount}, []float64{fixed})
 	if err != nil {
 		return nil, nil, err
 	}
@@ -200,59 +154,52 @@ func EvaluateBatch(account *Account, quantityData []byte, prices, discounts, fix
 	for i := range prices {
 		priceSlots[i], factorSlots[i], fixedSlots[i] = prices[i], 1-discounts[i], fixed[i]
 	}
-	priceData, err := EncryptVector(account, priceSlots)
-	if err != nil {
-		return nil, err
-	}
-	factorData, err := EncryptVector(account, factorSlots)
-	if err != nil {
-		return nil, err
-	}
-	fixedData, err := EncryptVector(account, fixedSlots)
-	if err != nil {
-		return nil, err
-	}
-	priceCT, err := ValidateCiphertext(account.Parameters, priceData)
-	if err != nil {
-		return nil, err
-	}
-	factorCT, err := ValidateCiphertext(account.Parameters, factorData)
-	if err != nil {
-		return nil, err
-	}
-	fixedCT, err := ValidateCiphertext(account.Parameters, fixedData)
-	if err != nil {
-		return nil, err
-	}
 	eval := hefloat.NewEvaluator(account.Parameters, rlwe.NewMemEvaluationKeySet(account.RelinKey))
-	total, err := eval.MulRelinNew(priceCT, quantity)
-	if err != nil {
-		return nil, err
-	}
-	if err = eval.Rescale(total, total); err != nil {
-		return nil, err
-	}
-	eval.DropLevel(factorCT, factorCT.Level()-total.Level())
-	if err = matchScale(eval, factorCT, total.Scale); err != nil {
-		return nil, err
-	}
-	total, err = eval.MulRelinNew(total, factorCT)
-	if err != nil {
-		return nil, err
-	}
-	if err = eval.Rescale(total, total); err != nil {
-		return nil, err
-	}
-	eval.DropLevel(fixedCT, fixedCT.Level()-total.Level())
-	if err = matchScale(eval, fixedCT, total.Scale); err != nil {
-		return nil, err
-	}
-	total, err = eval.SubNew(total, fixedCT)
+	total, err := evaluateBill(account, eval, quantity, priceSlots, factorSlots, fixedSlots)
 	if err != nil {
 		return nil, err
 	}
 	totalData, err = total.MarshalBinary()
 	return totalData, err
+}
+
+func evaluateBill(account *Account, eval *hefloat.Evaluator, quantity *rlwe.Ciphertext, prices, factors, fixed []float64) (*rlwe.Ciphertext, error) {
+	q := account.Parameters.Q()
+	price, err := encryptAt(account, prices, quantity.Level(), rlwe.NewScale(q[quantity.Level()]))
+	if err != nil {
+		return nil, err
+	}
+	amount, err := eval.MulRelinNew(price, quantity)
+	if err != nil {
+		return nil, err
+	}
+	if err = eval.Rescale(amount, amount); err != nil {
+		return nil, err
+	}
+	factor, err := encryptAt(account, factors, amount.Level(), rlwe.NewScale(q[amount.Level()]))
+	if err != nil {
+		return nil, err
+	}
+	if amount, err = eval.MulRelinNew(amount, factor); err != nil {
+		return nil, err
+	}
+	if err = eval.Rescale(amount, amount); err != nil {
+		return nil, err
+	}
+	deduction, err := encryptAt(account, fixed, amount.Level(), amount.Scale)
+	if err != nil {
+		return nil, err
+	}
+	return eval.SubNew(amount, deduction)
+}
+
+func encryptAt(account *Account, values []float64, level int, scale rlwe.Scale) (*rlwe.Ciphertext, error) {
+	pt := hefloat.NewPlaintext(account.Parameters, level)
+	pt.Scale = scale
+	if err := hefloat.NewEncoder(account.Parameters).Encode(values, pt); err != nil {
+		return nil, err
+	}
+	return rlwe.NewEncryptor(account.Parameters, account.PublicKey).EncryptNew(pt)
 }
 
 func align(eval *hefloat.Evaluator, left, right *rlwe.Ciphertext) error {
