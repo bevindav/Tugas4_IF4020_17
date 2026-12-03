@@ -4,6 +4,8 @@ Aplikasi toko daring sederhana yang semua nilai sensitifnya (saldo, nominal topu
 
 Klien dan server adalah dua proses terpisah yang berkomunikasi lewat REST API (JSON). Klien menyediakan GUI web untuk kelima layanan: Activate, CheckBalance, Topup, Transact, dan GetTransact.
 
+Dokumentasi API: https://bevindav.github.io/Tugas4_IF4020_17/ (sumber: `docs/openapi.yaml`)
+
 ## Tech stack dan dependensi
 
 | Komponen | Versi |
@@ -133,6 +135,8 @@ ID produk dan diskon dipetakan ke bilangan bulat mulai dari 1 (diskon kosong = 0
 Folder `keys/` ada di `.gitignore`. Jangan commit kunci pribadi.
 
 ## Kontrak REST API
+
+Versi lengkap dengan tipe data dan contoh pemakaian ada di [dokumentasi API](https://bevindav.github.io/Tugas4_IF4020_17/).
 
 Base URL lokal: `http://localhost:8080`. Semua endpoint memakai prefix `/api/v1`, menerima dan mengembalikan JSON (`Content-Type: application/json`). Field JSON yang tidak dikenal ditolak dan ukuran body dibatasi 64 MiB.
 
