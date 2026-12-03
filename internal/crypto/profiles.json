@@ -1,0 +1,14 @@
+{
+  "compact": {
+    "log_n": 14,
+    "log_q": [55, 45, 45, 45, 45],
+    "log_p": [61],
+    "log_default_scale": 45
+  },
+  "standard": {
+    "log_n": 15,
+    "log_q": [55, 45, 45, 45, 45],
+    "log_p": [61],
+    "log_default_scale": 45
+  }
+}

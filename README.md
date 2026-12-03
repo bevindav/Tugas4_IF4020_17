@@ -20,7 +20,7 @@ Semua dependensi Go tercatat di `go.mod`. Jalankan `go mod download` sebelum bui
 
 ## Parameter CKKS
 
-Parameter didefinisikan di `internal/crypto/params.go`. Ada dua profil, dan keduanya mendukung dua perkalian ciphertext beruntun tanpa bootstrapping.
+Parameter profil disimpan di `internal/crypto/profiles.json`, terpisah dari logika aplikasi. Ada dua profil, dan keduanya mendukung dua perkalian ciphertext beruntun tanpa bootstrapping.
 
 | Parameter | `compact` | `standard` |
 |---|---|---|
