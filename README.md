@@ -51,7 +51,7 @@ internal/client   keygen, enkripsi, dekripsi, penyimpanan kunci (klien)
 internal/store    skema, data awal, dan akses PostgreSQL
 web               file GUI
 tests             skrip uji U01-U10, akurasi, SIMD, dan hasilnya
-scripts           skrip setup database (Windows)
+scripts           skrip setup database (Windows, macOS, Linux)
 ```
 
 ## Menjalankan aplikasi
@@ -70,6 +70,14 @@ Di Windows, `scripts/setup.ps1` bisa membuat role, database, dan `.env` sekaligu
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup.ps1
 ```
+
+Di macOS dan Linux, `scripts/setup.sh` melakukan hal yang sama:
+
+```
+bash scripts/setup.sh
+```
+
+Skrip menanyakan host, port, user admin, dan password admin PostgreSQL. Password admin boleh dikosongkan jika server tidak memintanya. Setiap kali dijalankan, skrip membuat password baru untuk role `tugas4_app` dan menimpa `.env`.
 
 Saat start, server membuat tabel dari `internal/store/schema.sql` dan mengisi katalog serta aturan diskon dari `internal/store/seed.sql` jika belum ada.
 
