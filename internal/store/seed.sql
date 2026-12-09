@@ -100,6 +100,5 @@ INSERT INTO discounts(discount_id, rate, fixed_amount) VALUES
     ('POTONGAN3000', 0, 3000),
     ('HEMAT10-1000', 0.10, 1000),
     ('HEMAT15-3000', 0.15, 3000),
-    ('FLASH25', 0.25, 0),
-    ('GRATISONGKIR', 0, 0)
+    ('FLASH25', 0.25, 0)
 ON CONFLICT (discount_id) DO NOTHING;

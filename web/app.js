@@ -188,6 +188,10 @@ document.addEventListener('click', async ev => {
     t.textContent = 'Tersalin'
     setTimeout(() => { t.textContent = 'Salin' }, 1500)
   }
+  if (t.dataset.product) {
+    $('#transact .product-select').value = t.dataset.product
+    estimate()
+  }
   if (t.dataset.view) {
     $('#ct-text').value = await fullCt(t.dataset.view)
     $('#ct-dialog').showModal()
@@ -205,6 +209,7 @@ function show(id) {
 const inactive = x => x.active ? '' : ' (nonaktif)'
 const productOption = p => `<option value="${esc(p.product_id)}">${esc(p.name)} · ${rp(p.price)}${inactive(p)}</option>`
 const discountOption = d => `<option value="${esc(d.discount_id)}">${esc(d.discount_id)} · ${d.rate * 100}% − ${rp(d.fixed_amount)}${inactive(d)}</option>`
+const productCard = p => `<button type="button" class="book" data-product="${esc(p.product_id)}"><span class="cover">${esc(p.name[0])}</span><span class="name">${esc(p.name)}</span><span class="price">${rp(p.price)}</span></button>`
 const productOptions = () => catalog.products.map(productOption).join('')
 const discountOptions = () => '<option value="">Tanpa diskon</option>' + catalog.discounts.map(discountOption).join('')
 
@@ -212,12 +217,13 @@ function estimate() {
   const f = Object.fromEntries(new FormData($('#transact form')))
   const p = catalog.products.find(x => x.product_id === f.product_id)
   if (!p) return
+  $$('.book').forEach(b => b.setAttribute('aria-pressed', b.dataset.product === p.product_id))
   const d = catalog.discounts.find(x => x.discount_id === f.discount_id) || { rate: 0, fixed_amount: 0 }
   const total = p.price * Number(f.quantity) * (1 - d.rate) - d.fixed_amount
   const short = lastBalance !== null && total > lastBalance
-  const warning = short ? '. Melebihi saldo terakhir ' + rp(lastBalance) + ', saldo akan negatif.' : ''
+  const warning = short ? ' Melebihi saldo terakhir ' + rp(lastBalance) + '.' : ''
   $('#estimate').className = short ? 'estimate warn' : 'estimate'
-  $('#estimate').textContent = 'Perkiraan tagihan ' + rp(total) + warning
+  $('#estimate').textContent = 'Perkiraan tagihan ' + rp(total) + '.' + warning
 }
 $('#transact form').addEventListener('input', estimate)
 
@@ -255,6 +261,7 @@ async function init() {
     $('#profile-select').value = 'standard'
     catalog = await api('/local/catalog')
     $$('.product-select').forEach(s => { s.innerHTML = productOptions() })
+    $('#products').innerHTML = catalog.products.filter(p => p.active).map(productCard).join('')
     $$('.discount-select').forEach(s => { s.innerHTML = discountOptions() })
     addBatchRow()
     estimate()

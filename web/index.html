@@ -5,37 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>Toko Daring CKKS</title>
-  <link rel="preload" href="fonts/switzer-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
-<header class="bar">
-  <div class="brand">
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    <strong>Toko Daring CKKS</strong>
-  </div>
-  <div class="who">
-    <label for="account-select">Akun aktif</label>
-    <select id="account-select"></select>
-    <span id="account-profile" class="tag">-</span>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <strong>TOKO CKKS</strong>
+      <span>Belanja dengan saldo terenkripsi</span>
+    </div>
+    <div class="who">
+      <label for="account-select">Akun aktif</label>
+      <select id="account-select"></select>
+      <span id="account-profile">-</span>
+    </div>
+    <div class="icons">
+      <button type="button" data-section="balance" aria-label="Saldo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg></button>
+      <button type="button" data-section="transact" aria-label="Belanja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></button>
+      <button type="button" data-section="activate" class="signin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18a6 6 0 0 1 11 0"/></svg>Aktivasi</button>
+    </div>
   </div>
 </header>
 
 <nav class="tabs" aria-label="Layanan">
-  <button type="button" data-section="activate">Aktivasi</button>
-  <button type="button" data-section="balance">Saldo</button>
-  <button type="button" data-section="topup">Topup</button>
-  <button type="button" data-section="transact">Belanja</button>
-  <button type="button" data-section="history">Riwayat</button>
-  <button type="button" data-section="batch">Batch SIMD</button>
-  <button type="button" data-section="keys">Kunci</button>
+  <div class="tabs-in">
+    <button type="button" data-section="activate">Aktivasi</button>
+    <button type="button" data-section="balance">Saldo</button>
+    <button type="button" data-section="topup">Topup</button>
+    <button type="button" data-section="transact">Belanja</button>
+    <button type="button" data-section="history">Riwayat</button>
+    <button type="button" data-section="batch">Batch SIMD</button>
+    <button type="button" data-section="keys">Kunci</button>
+  </div>
 </nav>
 
 <main>
   <section id="activate" class="panel">
     <h1>Aktivasi akun</h1>
-    <p class="lead">Kunci dibuat di perangkat ini. Server hanya menerima parameter, pk, rk, dan Enc(0).</p>
     <form class="card fields">
       <label>user_id <input name="user_id" required autocomplete="off" spellcheck="false" placeholder="user-001"></label>
       <label>Profil CKKS <select name="profile" id="profile-select"></select></label>
@@ -46,14 +54,12 @@
 
   <section id="balance" class="panel">
     <h1>Cek saldo</h1>
-    <p class="lead">Ciphertext saldo dari server didekripsi dengan sk akun aktif.</p>
     <form class="card fields"><button class="primary">Cek saldo</button></form>
     <div class="out" aria-live="polite"></div>
   </section>
 
   <section id="topup" class="panel">
     <h1>Topup</h1>
-    <p class="lead">Nominal dienkripsi sebelum dikirim.</p>
     <form class="card fields">
       <label>Nominal (Rp) <input name="amount" type="number" inputmode="decimal" step="any" min="0.01" required placeholder="50000"></label>
       <button class="primary">Topup</button>
@@ -63,7 +69,7 @@
 
   <section id="transact" class="panel">
     <h1>Belanja</h1>
-    <p class="lead">Tagihan = harga × qty × (1 − rate) − potongan, dihitung atas ciphertext.</p>
+    <div id="products" class="products"></div>
     <form class="card fields">
       <label class="grow">Produk <select name="product_id" class="product-select" required></select></label>
       <label class="narrow">Kuantitas <input name="quantity" type="number" inputmode="numeric" min="1" step="1" value="1" required></label>
@@ -76,14 +82,12 @@
 
   <section id="history" class="panel">
     <h1>Riwayat transaksi</h1>
-    <p class="lead">Metadata dan tagihan didekripsi di sini.</p>
     <form class="card fields"><button class="primary">Muat riwayat</button></form>
     <div class="out" aria-live="polite"></div>
   </section>
 
   <section id="batch" class="panel">
     <h1>Batch SIMD</h1>
-    <p class="lead">Maksimal 8 item dalam satu ciphertext. Saldo tidak berubah.</p>
     <form class="card">
       <div id="batch-rows" class="rows"></div>
       <div class="actions">
@@ -96,22 +100,18 @@
 
   <section id="keys" class="panel">
     <h1>Kunci dan akun</h1>
-    <p class="lead">Tanpa sk, saldo tidak bisa dibaca lagi.</p>
     <div class="grid">
       <div class="card">
         <h2>Ekspor</h2>
-        <p>Unduh semua kunci akun aktif dalam satu zip.</p>
         <button type="button" id="export-btn" class="primary">Ekspor akun aktif</button>
       </div>
       <form class="card" id="import-form">
         <h2>Impor</h2>
-        <p>Pilih zip hasil ekspor.</p>
         <input type="file" name="file" accept=".zip" required aria-label="File zip kunci">
         <button class="primary">Impor</button>
       </form>
       <form class="card" id="cross-form">
         <h2>Dekripsi silang</h2>
-        <p>Buka saldo satu akun dengan sk akun lain.</p>
         <label>Saldo milik <select name="target" class="account-options"></select></label>
         <label>Pakai sk <select name="key" class="account-options"></select></label>
         <button class="primary">Dekripsi</button>
